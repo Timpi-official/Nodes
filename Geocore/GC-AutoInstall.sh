@@ -41,6 +41,7 @@ sudo docker rm -f geocore 2>/dev/null
 # 🐳 Run GeoCore Docker container
 echo -e "\n🚀 Launching GeoCore container..."
 CONTAINER_ID=$(sudo docker run -d --name geocore --pull=always --restart unless-stopped \
+  --log-opt max-size=10m --log-opt max-file=3 \
   ${WT_LABEL} \
   --dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1 \
   -p ${GEOCORE_PORT}:${GEOCORE_PORT} \
@@ -80,6 +81,7 @@ if [[ "$ENABLE_WT" =~ ^[Yy] ]]; then
   # Names that aren't running are ignored, so one list is safe for everyone.
   sudo docker rm -f watchtower 2>/dev/null
   if sudo docker run -d --name watchtower --restart unless-stopped \
+    --log-opt max-size=10m --log-opt max-file=3 \
     -e DOCKER_API_VERSION=1.44 \
     -v /var/run/docker.sock:/var/run/docker.sock \
     containrrr/watchtower --interval 3600 --cleanup \

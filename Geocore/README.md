@@ -25,6 +25,8 @@ Lightweight. Fast. Privacy-focused.
 9. [Run Multiple GeoCores](#s9-multiple)
 10. [Monitor Logs](#s10-logs)
 11. [Expected Logs & Outputs](#s11-expected)
+   * [11.1 Disk protection: Running / Paused / Emergency](#s11-1-disk)
+   * [11.2 Normal warnings you can ignore](#s11-2-normal)
 12. [Docker Parameter Reference](#s12-params)
 13. [Troubleshooting (incl. Clean Slate / Reset)](#s13-troubleshooting)
 14. [Upcoming Feature](#s14-upcoming)
@@ -47,6 +49,10 @@ GeoCore is lightweight, Docker-based, and ideal for 24/7 operation.
 
 > 🆕 **New in this guide:** GeoCore now **updates itself automatically** (via Watchtower). Set it up once
 > and you'll never chase manual updates again — see [§7](#s7-autoupdate).
+>
+> 🆕 **GeoCore 2.1.0:** built-in **disk protection** (the node pauses instead of crashing when the disk fills up —
+> see [§11.1](#s11-1-disk)), much quieter logs, and the node **finds Timpi's DNS servers by itself** — the
+> `--dns` flags are no longer needed.
 
 ---
 
@@ -63,7 +69,7 @@ GeoCore is lightweight, Docker-based, and ideal for 24/7 operation.
 | Bandwidth | 50 Mbps                       |
 | Uptime    | 95%+                          |
 | Port      | **4013/TCP (default)**        |
-| DNS       | **`100.42.180.29` + `100.42.180.99` required** (`1.1.1.1` optional fallback) |
+| DNS       | Automatic — GeoCore 2.1.0+ looks up Timpi's DNS servers itself (no `--dns` flags needed) |
 | Docker    | Required                      |
 
 ---
@@ -207,7 +213,6 @@ sudo docker run -d \
   --log-opt max-size=10m --log-opt max-file=3 \
   --name geocore \
   --pull=always --restart unless-stopped \
-  --dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1 \
   -p 4013:4013 \
   -v /var/timpi:/var/timpi \
   -e COMPORT=4013 \
@@ -216,8 +221,10 @@ sudo docker run -d \
   timpiltd/timpi-geocore:latest
 ```
 
-> 📡 **About `--dns`:** the two Timpi DNS servers (`100.42.180.29`, `100.42.180.99`) are **required** — they
-> resolve TAP/Timpi services. `--dns=1.1.1.1` (Cloudflare) is an **optional** fallback for general lookups and may be left out.
+> 📡 **About DNS:** no `--dns` flags are needed. At startup GeoCore looks up Timpi's DNS servers by name
+> (`ns1`/`ns2.timpi.com`) and uses them, so if Timpi ever moves them your node follows automatically. The first log
+> line shows what it picked, e.g. `DNS: using 100.42.180.29 100.42.180.99 1.1.1.1 (from ns1/ns2.timpi.com)`.
+> Already running with `--dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1`? That keeps working — nothing to change.
 
 ➡️ After a manual install, turn on **[auto-updates (§7)](#s7-autoupdate)** so you never have to update by hand.
 
@@ -359,7 +366,6 @@ sudo docker run -d \
   --log-opt max-size=10m --log-opt max-file=3 \
   --name geocore \
   --pull=always --restart unless-stopped \
-  --dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1 \
   -p 4013:4013 \
   -v /var/timpi:/var/timpi \
   -e COMPORT=4013 \
@@ -387,7 +393,6 @@ Only change the **host** side of `-v` (left of the colon) — keep the container
 sudo docker run -d --name geocore2 \
   --log-opt max-size=10m --log-opt max-file=3 \
   --pull=always --restart unless-stopped \
-  --dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1 \
   -p 4015:4015 -v /var/timpi2:/var/timpi \
   -e COMPORT=4015 -e GUID="your-second-guid" -e LOCATION="Sweden/Stockholm" \
   timpiltd/timpi-geocore:latest
@@ -396,13 +401,12 @@ sudo docker run -d --name geocore2 \
 sudo docker run -d --name geocore3 \
   --log-opt max-size=10m --log-opt max-file=3 \
   --pull=always --restart unless-stopped \
-  --dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1 \
   -p 4016:4016 -v /var/timpi3:/var/timpi \
   -e COMPORT=4016 -e GUID="your-third-guid" -e LOCATION="Sweden/Stockholm" \
   timpiltd/timpi-geocore:latest
 ```
 
-Unique per node: `--name`, `-p` host port, host volume path, `COMPORT`, `GUID`. The `--dns` flags stay the same.
+Unique per node: `--name`, `-p` host port, host volume path, `COMPORT`, `GUID`.
 
 > 🔄 **One Watchtower covers all of them** — list every name (or omit names to watch all):
 > `... --cleanup geocore geocore2 geocore3`. See [§7.1](#s7-1-existing).
@@ -454,43 +458,99 @@ sudo tail -f /var/timpi/Datacom-log*.txt
 
 # 🔵 11. Expected Logs & Outputs
 
-**Healthy GeoCore startup** (key lines — they may not all appear together, and the version number changes over time):
+**Healthy GeoCore startup** (key lines — they may not all appear together; numbers, regions and ports vary):
 
 ```text
+DNS: using 100.42.180.29 100.42.180.99 1.1.1.1 (from ns1/ns2.timpi.com)
 Starting TimpiDataCom...
 Starting TimpiGeoCore...
 INFO: GeoCore is running on the main network
 GeoCore: Production mode detected.
+INFO: DEBUG_LEVEL not set, using the default (warnings only)
+INFO: LOG_FOLDER not set, using the default /var/timpi
 Environment variable 'GUID' found - <YOUR-GUID>.
 GeoCore: ConnectionPort port = 4013
 Environment variable 'LOCATION' found - Sweden/Stockholm.
 ---------------------------- GeoCore: System test done ----------------------------
-INFO: Got version 1.2.0 from core - Own version: 2.0.1
+INFO: GeoCore version 2.1.0 (auto-update check: server offers 1.2.0 - nothing to update)
 INFO: GeoCore Node information received from TAP. NA - USEC
+INFO: disk guard Unknown -> Running: spool 0 MB, free 12172 MB (pause at spool 750 MB / free 1200 MB, resume below 400 MB; crawl intake running)
       Now listening on: http://[::]:4013
       Application started. Press Ctrl+C to shut down.
 ```
 
-> 💡 **That version line has two different numbers in it — this is normal.**
-> **`Own version`** is *your* GeoCore. **`Got version … from core`** is the network's current **minimum**,
-> which is often lower. So `Got version 1.2.0 from core - Own version: 2.0.1` means you're up to date and
-> ahead of the minimum — exactly what you want. Only `Own version` tells you what you're running.
+> 💡 **Your version is the first number:** `GeoCore version 2.1.0`. The "server offers 1.2.0" part is an old built-in
+> update check that Timpi no longer uses (updates come through Docker / Watchtower, [§7](#s7-autoupdate)) — it is
+> lower than your version, so "nothing to update" is exactly right.
+>
+> On older versions this line looked like `Got version 1.2.0 from core - Own version: 2.0.1` and startup showed
+> `ERROR: Log_Folder missing` / `ERROR: DEBUG_LEVEL missing`. Those "errors" were harmless — they only meant the
+> default was used.
 
-**Guardian scan** (numbers vary):
-
-```text
-INFO: Found 72 free Guardians in 11 regions
-```
-
-**Crawling activity** — once running, you'll see domains being processed:
+**Working normally** — once collectors are connected (every few minutes, numbers vary):
 
 ```text
-INFO: Starting Processor 1 with 0 files in the InboundFolder folder
-Domain example.com is finshed. Active:1
+INFO: collector neutaro1abc... reported 0 new and 3 finished domains (+12 similar in the last 60 s)
+Queued/uploaded 141 pages to _tIndex_USCE1 via DataGate in 0s
+Queued/uploaded 83 pages to _tIndex_USCE2 via DataGate in 0s
+INFO: statistics timer tick 12 (domain cache: 0)
 ```
 
-> 📄 **DataCom** runs alongside GeoCore (`Starting TimpiDataCom...`). Its detailed logs are in
+* `Queued/uploaded … via DataGate` = crawled pages delivered to Timpi's index. This is the line that shows your
+  node is doing useful work.
+* `(+N similar in the last 60 s)` = repeated messages are summarised once a minute instead of printed one by one.
+
+> 📄 **DataCom** runs alongside GeoCore (`Starting TimpiDataCom...`) and delivers the pages. Its detailed logs are in
 > `/var/timpi/Datacom-log*.txt` — see [§10](#s10-logs).
+
+---
+
+<a id="s11-1-disk"></a>
+
+## 11.1 Disk protection: Running / Paused / Emergency
+
+GeoCore keeps crawled pages on disk until they are delivered. If they can't be delivered (or the disk fills up for
+another reason), it protects itself instead of crashing. Every change is one log line starting with
+`INFO: disk guard`:
+
+| State | What it means | What you do |
+| ----- | ------------- | ----------- |
+| `Running` | Normal. | Nothing. |
+| `Paused` | Too many pages waiting, or free disk low. New crawl jobs and uploads are refused; collectors keep their pages and send them to another GeoCore. Delivery continues. **Your node still counts as online.** | Nothing — it goes back to `Running` by itself once the backlog is delivered. If it stays paused for hours, free up disk space. |
+| `Emergency` | Free disk almost gone (≤ 500 MB). The oldest waiting files are removed so the machine keeps working. | Free up disk space (`df -h`). It recovers by itself. |
+
+Example:
+
+```text
+INFO: disk guard Running -> Paused: spool 760 MB, free 9400 MB (pause at spool 750 MB / free 1200 MB, resume below 400 MB; crawl intake paused; ... recovery is automatic)
+INFO: disk guard Paused -> Running: spool 380 MB, free 9800 MB (...; crawl intake running)
+```
+
+---
+
+<a id="s11-2-normal"></a>
+
+## 11.2 Normal warnings you can ignore
+
+```text
+WARNING: giving up on _tIndex_EU1 for now (The operation was canceled.; 95 pages stay buffered); next try 15:50:55 UTC; other collections go on
+```
+
+One of Timpi's storage servers for that region is unreachable (some regions are switched off on purpose from time
+to time). Your node retries by itself — at most every 15 minutes — and keeps delivering every other region. Not a
+problem with your node, and it does not affect your rewards.
+
+```text
+WARNING: _tIndex_SA1 unreachable - dropped 154 pages over its 16 MB buffer cap or refused for over 60 min (1231 so far); their source files are released
+WARNING: no collection for subRegion 'AS' - 1001 pages dropped so far
+```
+
+Pages for a region that has no storage right now are dropped after a while, so they can't fill your disk.
+Expected while that region is offline.
+
+**When to ask for help:** the container keeps restarting, there are no `Queued/uploaded … _tIndex_USCE` lines for
+hours, or the disk guard stays `Paused`/`Emergency` even after you freed disk space. Post the output of
+`sudo docker logs --tail 50 geocore` in the GeoCore channel ([§15](#s15-community)).
 
 ---
 
@@ -503,7 +563,9 @@ Domain example.com is finshed. Active:1
 | `--name`                    | Container name (unique per node) |
 | `--pull=always`             | Fetch the latest image on (re)create |
 | `--restart unless-stopped`  | Auto-restart after reboots       |
-| `--dns`                     | **Timpi DNS — required.** The two `100.42.180.x` are required; `--dns=1.1.1.1` is an optional fallback |
+| `--log-opt max-size=10m --log-opt max-file=3` | Caps the Docker log at 30 MB so it can't fill your disk |
+| `--dns`                     | **Not needed from 2.1.0** (DNS is found automatically). Existing `--dns` flags keep working |
+| `-e TIMPI_DNS=`             | *Optional, advanced:* `TIMPI_DNS="a.b.c.d e.f.g.h"` uses exactly these DNS servers; `TIMPI_DNS=off` keeps Docker's own DNS |
 | `-p PORT:PORT`              | GeoCore exposed port             |
 | `-v /var/timpiX:/var/timpi` | Data volume (unique host path per node) |
 | `-e GUID=`                  | Your node GUID                   |
@@ -526,9 +588,28 @@ sudo docker start geocore
 
 ### DNS issues
 
+The first log line shows which DNS servers the node uses:
+
+```bash
+sudo docker logs geocore 2>&1 | grep "^DNS:"
+```
+
+* `DNS: using … (from ns1/ns2.timpi.com)` — normal.
+* `DNS: using … (built-in fallback (lookup failed))` — the lookup failed at startup, so the node used Timpi's known
+  addresses instead. It still works; check the machine's internet/DNS and restart the container.
+
 ```bash
 sudo docker exec -it geocore cat /etc/resolv.conf
 ```
+
+### Disk full / node Paused
+
+```bash
+df -h /var/timpi
+sudo docker logs geocore 2>&1 | grep "disk guard" | tail -5
+```
+
+See [§11.1](#s11-1-disk). Free up space on the machine; GeoCore goes back to `Running` by itself.
 
 ### Permission issues
 

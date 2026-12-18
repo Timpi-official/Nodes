@@ -39,11 +39,11 @@ fi
 sudo docker rm -f geocore 2>/dev/null
 
 # 🐳 Run GeoCore Docker container
+# No --dns flags: GeoCore 2.1.0+ looks up ns1/ns2.timpi.com at startup and uses them (first log line "DNS: using ...").
 echo -e "\n🚀 Launching GeoCore container..."
 CONTAINER_ID=$(sudo docker run -d --name geocore --pull=always --restart unless-stopped \
   --log-opt max-size=10m --log-opt max-file=3 \
   ${WT_LABEL} \
-  --dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1 \
   -p ${GEOCORE_PORT}:${GEOCORE_PORT} \
   -v /var/timpi:/var/timpi \
   -e COMPORT=${GEOCORE_PORT} \
@@ -85,15 +85,17 @@ if [[ "$ENABLE_WT" =~ ^[Yy] ]]; then
     -e DOCKER_API_VERSION=1.44 \
     -v /var/run/docker.sock:/var/run/docker.sock \
     containrrr/watchtower --interval 3600 --cleanup \
-    geocore geocore2 geocore3 guardian1 guardian2 \
-    timpi-collector timpi-collector-1 timpi-collector-2 >/dev/null; then
+    geocore geocore2 geocore3 geocore4 \
+    guardian1 guardian2 guardian3 guardian4 \
+    timpi-collector timpi-collector-1 timpi-collector-2 timpi-collector-3 \
+    timpi-collector-4 timpi-collector-5 timpi-collector-test >/dev/null; then
     WT_STARTED=1
     echo -e "✅ Watchtower active — this GeoCore and every other Timpi node on this machine will auto-update on new releases."
   else
-    echo -e "⚠️ Could not start Watchtower — GeoCore still runs; you can enable auto-updates later (see guide §3.5)."
+    echo -e "⚠️ Could not start Watchtower — GeoCore still runs; you can enable auto-updates later (see guide §7)."
   fi
 else
-  echo -e "\nℹ️ Automatic updates skipped. You can enable them later (see guide §3.5)."
+  echo -e "\nℹ️ Automatic updates skipped. You can enable them later (see guide §7)."
 fi
 
 # 📋 Summary

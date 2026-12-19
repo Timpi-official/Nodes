@@ -179,10 +179,24 @@ CONTAINER ID   IMAGE                             STATUS        NAMES
 
 # 🐳 **2. Docker: Change Collector Log Level**
 
+The default level is **Information**, which is what this guide assumes: a short startup block and one
+summary line every 5 minutes. Use **Debug** or **Verbose** only while troubleshooting; they log every
+domain and every upload.
+
 ### ➡️ **Set log level to ERROR**
+
+> ⚠️ At `Error` you also lose the 5-minute summary line, so you can no longer see from the log that the
+> Collector is crawling. Prefer `Information`.
 
 ```bash
 sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\":\"[A-Za-z]*\"/\"LogLevel\":\"Error\"/" /opt/timpi/CollectorSettings.json'
+sudo docker restart timpi-collector
+```
+
+### ➡️ **Back to the default (INFORMATION)**
+
+```bash
+sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\":\"[A-Za-z]*\"/\"LogLevel\":\"Information\"/" /opt/timpi/CollectorSettings.json'
 sudo docker restart timpi-collector
 ```
 
@@ -200,22 +214,29 @@ sudo docker logs --tail 50 -f timpi-collector
 
 ```
 
-You should see it start and reach a coordinator:
+You should see it start, reach a coordinator and get its settings:
 
 ```
-Starting TimpiCollector with GUID xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-[INF] Currently on version 2.0.1
-[WRN] Collector was started
-[INF] The response was successful: Collector found on http://tapcore1.timpi.network:4014/
+[INF] Collector was started
+[INF] Currently on version 2.1.0, logging level Information
+[INF] Connected to coordinator http://tap7.timpi.network:4014 as xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+[INF] Workers set by the coordinator: 10
+[INF] Threads per worker set by the coordinator: 2
 ```
 
-Then, once it has work, a metrics line per domain:
+Then, every 5 minutes, one summary line:
 
 ```
-[WRN] [metrics] example.com finished ok=10 soft=0 hard=0 skipped=0 ... fail%=0.0
+[INF] Last 5 min: 19 domains (+9 skipped, no DNS), 531 pages crawled, 405 pages delivered in 10 uploads; workers 10/10; upload queue empty
 ```
 
-`ok=` is pages fetched — that's the number that matters.
+* **pages crawled** = fetched from websites; **pages delivered** = accepted by a GeoCore. Both above 0 means
+  everything works.
+* **skipped, no DNS** = domains whose name does not resolve right now. Normal; they are handed out again later.
+* **GeoCore busy N times (normal, retried)** may appear when a GeoCore asks the Collector to slow down. Nothing
+  is lost; the pages are sent again.
+* **upload queue** = pages waiting for a GeoCore. A queue that only grows over several summaries means the
+  Collector cannot deliver — see [§15](#troubleshooting).
 
 ---
 
@@ -435,14 +456,18 @@ sudo docker logs timpi-collector --tail 50 | grep -i "currently on version"
 [INF] Currently on version 2.0.1
 ```
 
-**3. Is it actually crawling?** — the one that matters. Counts the domains finished in the last hour:
+**3. Is it actually crawling?** — the one that matters. Shows the last three 5-minute summaries:
 
 ```bash
-sudo docker logs timpi-collector --since 1h | grep -c "finished ok"
+sudo docker logs timpi-collector --since 20m | grep "Last 5 min" | tail -3
 ```
 
-Any number above 0 means it's working. `0` on a Collector that has been up for a while is worth
-investigating (see [§15](#troubleshooting)) — a Collector can be "running" and still crawl nothing.
+Pages crawled and pages delivered above 0 means it's working. No summary lines at all on a Collector that
+has been up for more than 5 minutes, or 0 pages delivered several times in a row, is worth investigating
+(see [§15](#troubleshooting)) — a Collector can be "running" and still deliver nothing.
+
+> ℹ️ Versions before 2.1.0 have no summary line. There, count finished domains instead:
+> `sudo docker logs timpi-collector --since 1h | grep -c "finished ok"`
 
 ---
 
@@ -502,8 +527,12 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
   it in the log:
 
   ```
-  [WRN] Worker limit: clamping workers 69 -> 20 (operator limit)
+  [INF] Workers: your MaxWorkers limit caps it: 69 -> 20
   ```
+
+* Your limit is a **ceiling**: the Collector runs whichever is lower, the coordinator's number or yours.
+  Without a limit it runs exactly what the coordinator sets. Until the coordinator answers, a fresh
+  Collector starts with 4 workers and 2 threads.
 
 * Setting a limit does **not** increase your rewards or reduce them — Timpi's reward is based on
   uptime, not on how much you crawl. Size it to your hardware.
@@ -524,6 +553,9 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
 | `Text file busy`            | Collector still running during update         | Fixed automatically (v2 stops all processes first) |
 | Container stops immediately | Missing GUID                                  | Add `-e GUID=YOUR-GUID`                            |
 | Collector offline           | Dashboard delay                               | Check `docker logs`                                |
+| `upload queue` grows in every summary | GeoCores not accepting pages   | Nothing is lost while it waits; check your internet. If it lasts hours, ask in #node-troubleshooting |
+| Many `skipped, no DNS`      | Your DNS resolver is failing or filtering     | Normal in small numbers; if almost every domain is skipped, use a public resolver (e.g. `--dns 1.1.1.1`) |
+| No `Last 5 min` lines       | Log level set to `Warning` or `Error`         | Set it back to Information (see above)             |
 | No updates yet              | No new release                                | Normal                                             |
 | Force manual update         | See [Force an Immediate Update](#forceupdate) |                                                    |
 

@@ -31,9 +31,16 @@ Watchtower covers every Timpi node on the machine. See
 * **On the web:** [Node Monitor](https://timpi.se/node-monitor.html) on the Timpi Explorer
 * **On the machine** — the check that actually matters, is it crawling:
   ```bash
-  sudo docker logs timpi-collector --since 1h | grep -c "finished ok"
+  sudo docker logs timpi-collector --since 20m | grep "Last 5 min" | tail -3
   ```
-  Any number above 0 means work is flowing. A Collector can be "running" and still fetch nothing.
+  Pages crawled and delivered above 0 means work is flowing. A Collector can be "running" and still fetch nothing.
+
+## Being a good citizen on the web
+
+Since 2.1.0 the Collector follows each site's `robots.txt` (RFC 9309) under the name **`Timpibot`**: it skips
+pages a site disallows, respects `Crawl-delay`, and uses the site's sitemaps. If a site's `robots.txt` cannot be
+read right now (server error, rate limit, unreachable), that domain is skipped and tried again later. Site owners
+who want to limit Timpi can add a `User-agent: Timpibot` group.
 
 ## Other install paths
 

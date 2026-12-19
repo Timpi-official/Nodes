@@ -3,8 +3,7 @@
 
 Timpi Collectors are decentralized “workers” that crawl and index websites for the **Timpi Search Engine** — privately, securely, and without ads or tracking.
 
-This Docker edition runs completely in the background. It does **not** update itself — add **Watchtower** ([§8](#autoupdate)) and every Timpi node on the machine stays current automatically.
-No scripts, and nothing to remember — or update by hand whenever you choose ([§8](#autoupdate)).
+This Docker edition runs completely in the background. It does **not** update itself — add **Watchtower** ([§8](#autoupdate)) and every Timpi node on the machine stays current automatically, or update by hand whenever you choose.
 
 ---
 
@@ -66,8 +65,9 @@ Everything runs **inside** the container — no external scripts or manual work 
 
 Visit **[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)**
 
-Here you can register and copy your **Collector GUID**, manage workers & threads, and verify that your node is online.
-💡 Recommended start: 1 Worker & 5 Threads.
+Here you can register and copy your **Collector GUID** and verify that your node is online.
+💡 Leave Workers & Threads at the default (1 Worker & 5 Threads): the coordinator then sizes your node. To keep
+the load on your machine below a level you choose, set your own ceiling on the machine instead ([§14](#cli)).
 
 ---
 
@@ -77,11 +77,11 @@ Here you can register and copy your **Collector GUID**, manage workers & threads
 
 | Feature              | Description                                                                 |
 | :------------------- | :------------------------------------------------------                     |
-| 🧩 Headless          | Managed entirely from the Timpi Dashboard                                   |
+| 🧩 Headless          | No window, no open ports — it only makes outgoing connections               |
 | 🔄 Auto-Updating     | Via **Watchtower** ([§8](#autoupdate)) — the Collector does not self-update |
-| ⚙️ Self-Healing      | Restarts automatically after updates                                        |
-| 🧠 Dashboard Managed | All settings handled in the dashboard                                       |
-| 🪶 Persistent Logs     | `/opt/timpi/TimpiCollectorLogsxxxx-xx-xx.log` keeps update history        |
+| ⚙️ Self-Healing      | `--restart unless-stopped` starts it again after a crash or reboot           |
+| 🧠 Coordinator Managed | The coordinator sets workers & threads; your own ceiling is optional ([§14](#cli)) |
+| 🪶 Log Files         | One file per day, `/opt/timpi/TimpiCollectorLogsYYYYMMDD.log`, last 7 days kept |
 
 ---
 
@@ -177,41 +177,10 @@ CONTAINER ID   IMAGE                             STATUS        NAMES
 > ℹ️ `Up` is all you get — the image has no healthcheck, so it never reports `(healthy)`. And `Up` only means
 > the container is running: see [§13](#monitoring) to confirm it is actually **crawling**.
 
-# 🐳 **2. Docker: Change Collector Log Level**
-
-The default level is **Information**, which is what this guide assumes: a short startup block and one
-summary line every 5 minutes. Use **Debug** or **Verbose** only while troubleshooting; they log every
-domain and every upload.
-
-### ➡️ **Set log level to ERROR**
-
-> ⚠️ At `Error` you also lose the 5-minute summary line, so you can no longer see from the log that the
-> Collector is crawling. Prefer `Information`.
-
-```bash
-sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\":\"[A-Za-z]*\"/\"LogLevel\":\"Error\"/" /opt/timpi/CollectorSettings.json'
-sudo docker restart timpi-collector
-```
-
-### ➡️ **Back to the default (INFORMATION)**
-
-```bash
-sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\":\"[A-Za-z]*\"/\"LogLevel\":\"Information\"/" /opt/timpi/CollectorSettings.json'
-sudo docker restart timpi-collector
-```
-
-### ➡️ **Set log level to VERBOSE**
-
-```bash
-sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\":\"[A-Za-z]*\"/\"LogLevel\":\"Verbose\"/" /opt/timpi/CollectorSettings.json'
-sudo docker restart timpi-collector
-```
-
-View logs:
+### View the logs
 
 ```bash
 sudo docker logs --tail 50 -f timpi-collector
-
 ```
 
 You should see it start, reach a coordinator and get its settings:
@@ -233,10 +202,47 @@ Then, every 5 minutes, one summary line:
 * **pages crawled** = fetched from websites; **pages delivered** = accepted by a GeoCore. Both above 0 means
   everything works.
 * **skipped, no DNS** = domains whose name does not resolve right now. Normal; they are handed out again later.
+* **domains** = domains finished in those 5 minutes. **0 domains** while pages are still crawled is normal: the
+  workers are busy with large sites that take longer than 5 minutes.
 * **GeoCore busy N times (normal, retried)** may appear when a GeoCore asks the Collector to slow down. Nothing
   is lost; the pages are sent again.
+* **N uploads interrupted (network, retried)** = the connection to a GeoCore dropped or timed out during an
+  upload. Nothing is lost; the pages stay in the upload queue and are sent again.
 * **upload queue** = pages waiting for a GeoCore. A queue that only grows over several summaries means the
-  Collector cannot deliver — see [§15](#troubleshooting).
+  Collector cannot deliver — see [§15](#troubleshooting). While uploads are failing you may also see
+  `Pending content: 1 batch / 0 MB waiting, next try in 37 s`; that is the Collector waiting before it tries again.
+
+### Change the log level
+
+The default level is **Information**, which is what this guide assumes: a short startup block and one
+summary line every 5 minutes. Use **Debug** or **Verbose** only while troubleshooting; they log every
+domain and every upload.
+
+#### ➡️ Set log level to ERROR
+
+> ⚠️ At `Error` you also lose the 5-minute summary line, so you can no longer see from the log that the
+> Collector is crawling. Prefer `Information`.
+
+```bash
+sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\" *: *\"[A-Za-z]*\"/\"LogLevel\":\"Error\"/" /opt/timpi/CollectorSettings.json'
+sudo docker restart timpi-collector
+```
+
+#### ➡️ Back to the default (INFORMATION)
+
+```bash
+sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\" *: *\"[A-Za-z]*\"/\"LogLevel\":\"Information\"/" /opt/timpi/CollectorSettings.json'
+sudo docker restart timpi-collector
+```
+
+#### ➡️ Set log level to VERBOSE
+
+```bash
+sudo docker exec timpi-collector sh -c 'sed -i "s/\"LogLevel\" *: *\"[A-Za-z]*\"/\"LogLevel\":\"Verbose\"/" /opt/timpi/CollectorSettings.json'
+sudo docker restart timpi-collector
+```
+
+> ℹ️ The log level lives inside the container, so an update (Watchtower) sets it back to Information.
 
 ---
 
@@ -330,11 +336,11 @@ Scheduling first run: 2026-07-16 23:06:45 +0000 UTC
 **What version am I on?**
 
 ```bash
-sudo docker logs timpi-collector --tail 50 | grep -i "currently on version"
+sudo docker logs timpi-collector | grep "Currently on version" | tail -1
 ```
 
 ```text
-[INF] Currently on version 2.0.1
+[INF] Currently on version 2.1.0, logging level Information
 ```
 
 **Persistent log file** (inside the container):
@@ -384,7 +390,6 @@ This works whether or not you run Watchtower in the background.
 | `--net=host`                    | Use host network           | `--net=host`             |
 | `--ulimit nofile=65536:65536`   | Raise file limit           | Recommended              |
 | `-e TZ=`                        | Timezone                   | `-e TZ=Europe/Stockholm` |
-| `-e UPDATE_INTERVAL_SECONDS=60` | Short interval for testing | Testing only             |
 
 ---
 
@@ -428,12 +433,11 @@ sudo docker run -d --name timpi-collector-3 \
 Each container runs independently:
 
 * Separate GUID
-* Separate internal auto-updater
-* Separate update log (`/opt/timpi/TimpiCollectorLogsxxxx-xx-xx.log`)
-* Safe to run on same machine
+* Separate log files and separate limits ([§14](#cli))
+* Safe to run on the same machine — Collectors need no ports, so nothing can clash
 
-💡 Tip: Give each collector a unique name (`timpi-collector-1`, `timpi-collector-2`, etc.)
-and optionally map different external ports if you need to view network metrics.
+💡 Tip: Give each collector a unique name (`timpi-collector-1`, `timpi-collector-2`, etc.) — the
+Watchtower command in [§8](#autoupdate) already covers `timpi-collector-1` to `-5`.
 
 ---
 
@@ -450,10 +454,10 @@ sudo docker ps --filter name=timpi-collector
 **2. What version?**
 
 ```bash
-sudo docker logs timpi-collector --tail 50 | grep -i "currently on version"
+sudo docker logs timpi-collector | grep "Currently on version" | tail -1
 ```
 ```
-[INF] Currently on version 2.0.1
+[INF] Currently on version 2.1.0, logging level Information
 ```
 
 **3. Is it actually crawling?** — the one that matters. Shows the last three 5-minute summaries:
@@ -530,6 +534,8 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
   [INF] Workers: your MaxWorkers limit caps it: 69 -> 20
   ```
 
+  and after `limits 0 0` the coordinator's number comes back: `[INF] Workers set by the coordinator: 20 -> 69`.
+
 * Your limit is a **ceiling**: the Collector runs whichever is lower, the coordinator's number or yours.
   Without a limit it runs exactly what the coordinator sets. Until the coordinator answers, a fresh
   Collector starts with 4 workers and 2 threads.
@@ -550,14 +556,15 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
 
 | Issue                       | Cause                                         | Fix                                                |
 | :-------------------------- | :-------------------------------------------- | :------------------------------------------------- |
-| `Text file busy`            | Collector still running during update         | Fixed automatically (v2 stops all processes first) |
 | Container stops immediately | Missing GUID                                  | Add `-e GUID=YOUR-GUID`                            |
 | Collector offline           | Dashboard delay                               | Check `docker logs`                                |
+| `0 domains` in a summary    | Workers are on large sites                    | Normal while pages crawled is above 0              |
+| `GeoCore busy` / `uploads interrupted` in the summary | A GeoCore is full or the connection dropped | Normal, nothing is lost; the pages are sent again |
 | `upload queue` grows in every summary | GeoCores not accepting pages   | Nothing is lost while it waits; check your internet. If it lasts hours, ask in #node-troubleshooting |
 | Many `skipped, no DNS`      | Your DNS resolver is failing or filtering     | Normal in small numbers; if almost every domain is skipped, use a public resolver (e.g. `--dns 1.1.1.1`) |
 | No `Last 5 min` lines       | Log level set to `Warning` or `Error`         | Set it back to Information (see above)             |
 | No updates yet              | No new release                                | Normal                                             |
-| Force manual update         | See [Force an Immediate Update](#forceupdate) |                                                    |
+| Force manual update         | See [Update Right Now](#forceupdate)          |                                                    |
 
 ---
 
@@ -585,9 +592,9 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
 Your **Timpi Collector v2 (Docker Edition)** now runs:
 
 * 📡 Always active with `--restart unless-stopped`
-* 🔄 Self-updating every 6 hours
-* 🧾 Logging update history to `/opt/timpi/TimpiCollectorLogsxxxx-xx-xx.log`
-* 🧠 Managed via [Timpi Dashboard](https://timpi.se/my-nodes.html)
+* 🔄 Kept up to date by Watchtower ([§8](#autoupdate)), if you added it
+* 🧾 A 5-minute summary in `docker logs` that shows it is crawling ([§13](#monitoring))
+* 🧠 Visible on [My Nodes](https://timpi.se/my-nodes.html) and with `/collector <your-guid>` in Discord
 * 🧩 Scalable for multiple NFTs — run one container per GUID
 
 ---

@@ -63,11 +63,13 @@ Everything runs **inside** the container — no external scripts or manual work 
 
 ## 2️⃣ Get Your GUID
 
-Visit **[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)**
+Open **[My Nodes](https://timpi.se/my-nodes.html)** and connect the wallet that holds your Collector NFT.
 
-Here you can register and copy your **Collector GUID** and verify that your node is online.
-💡 Leave Workers & Threads at the default (1 Worker & 5 Threads): the coordinator then sizes your node. To keep
-the load on your machine below a level you choose, set your own ceiling on the machine instead ([§14](#cli)).
+The page lists your nodes and their GUIDs. Copy your **Collector GUID**; if the NFT has none yet, create it there.
+To see whether a node is online, use the [Node Monitor](https://timpi.se/node-monitor.html).
+
+💡 You don't need to set Workers & Threads: the coordinator sizes your node. To keep the load on your machine
+below a level you choose, set your own ceiling on the machine ([§14](#cli)).
 
 ---
 
@@ -81,7 +83,7 @@ the load on your machine below a level you choose, set your own ceiling on the m
 | 🔄 Auto-Updating     | Via **Watchtower** ([§8](#autoupdate)) — the Collector does not self-update |
 | ⚙️ Self-Healing      | `--restart unless-stopped` starts it again after a crash or reboot           |
 | 🧠 Coordinator Managed | The coordinator sets workers & threads; your own ceiling is optional ([§14](#cli)) |
-| 🪶 Log Files         | One file per day, `/opt/timpi/TimpiCollectorLogsYYYYMMDD.log`, last 7 days kept |
+| 🪶 Log Files         | One file per day, `/opt/timpi/TimpiCollectorLogsYYYYMMDD.log`, at most 20 MB each, the last 7 files are kept |
 
 ---
 
@@ -132,7 +134,7 @@ sudo systemctl status docker
 
 ![Important](https://img.shields.io/badge/IMPORTANT-Replace%20YOUR--GUID--HERE-red?style=for-the-badge)
 
-> ⚠️ **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from your Timpi dashboard https://timpi.com/node/v2/management before running the command below.**
+> ⚠️ **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from [My Nodes](https://timpi.se/my-nodes.html) before running the command below.**
 
 Before starting, we **remove any old container AND the old cached image**, so Docker **must** pull the newest version:
 
@@ -186,9 +188,9 @@ sudo docker logs --tail 50 -f timpi-collector
 You should see it start, reach a coordinator and get its settings:
 
 ```
-[INF] Collector was started
+[INF] Collector 2.1.0 was started on Ubuntu 22.04.5 LTS (data folder /opt/timpi, logs in /opt/timpi)
 [INF] Currently on version 2.1.0, logging level Information
-[INF] Connected to coordinator http://tap7.timpi.network:4014 as xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+[INF] Connected to coordinator http://tap7.timpi.network:4014 as 1a2b3c4d…
 [INF] Workers set by the coordinator: 10
 [INF] Threads per worker set by the coordinator: 2
 ```
@@ -198,6 +200,8 @@ Then, every 5 minutes, one summary line:
 ```
 [INF] Last 5 min: 19 domains (+9 skipped, no DNS), 531 pages crawled, 405 pages delivered in 10 uploads; workers 10/10; upload queue empty
 ```
+
+![Log of a Collector 2.1.0 that started correctly](images/docker-startup.png)
 
 * **pages crawled** = fetched from websites; **pages delivered** = accepted by a GeoCore. Both above 0 means
   everything works.
@@ -254,7 +258,7 @@ The Collector does **not** update itself. The old in-container auto-updater has 
 started with the command in §6 keeps running the image it was pulled with — forever — until you update it.
 
 To get automatic updates, run **one Watchtower container**. It watches Docker Hub and replaces your
-Collector whenever a new version ships (your GUID and data are kept). One Watchtower covers **every** Timpi
+Collector whenever a new version ships (your GUID is kept). One Watchtower covers **every** Timpi
 node on the machine. Paste it exactly as-is — there is nothing to edit:
 
 ```bash
@@ -279,7 +283,7 @@ sudo docker run -d \
 * The **first line** removes any Watchtower you already have — Docker won't start a second container called
   `watchtower`, and an older one likely watches only a single node.
 * `-e DOCKER_API_VERSION=1.44` is **required** — without it Watchtower crash-loops on modern Docker.
-* ✅ Your GUID and crawl data survive updates. ✅ Nothing to clean up — Watchtower removes the old image.
+* ✅ Your GUID is kept. Your own limits and the statistics counter reset, see [§14](#cli). ✅ Nothing to clean up — Watchtower removes the old image.
 
 ---
 
@@ -466,6 +470,8 @@ sudo docker logs timpi-collector | grep "Currently on version" | tail -1
 sudo docker logs timpi-collector --since 20m | grep "Last 5 min" | tail -3
 ```
 
+![Three 5-minute summaries with pages crawled and delivered](images/docker-health-check.png)
+
 Pages crawled and pages delivered above 0 means it's working. No summary lines at all on a Collector that
 has been up for more than 5 minutes, or 0 pages delivered several times in a row, is worth investigating
 (see [§15](#troubleshooting)) — a Collector can be "running" and still deliver nothing.
@@ -523,6 +529,8 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 20 4
 sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
 ```
 
+![Output of the stats and limits commands](images/docker-stats-limits.png)
+
 * **Workers** = how many domains the node crawls at the same time. **Threads** = how many pages it
   fetches at the same time within one domain.
 * `0` means **auto** — no limit of your own, the coordinator decides.
@@ -556,7 +564,9 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
 
 | Issue                       | Cause                                         | Fix                                                |
 | :-------------------------- | :-------------------------------------------- | :------------------------------------------------- |
-| Container stops immediately | Missing GUID                                  | Add `-e GUID=YOUR-GUID`                            |
+| `ERROR: no node GUID` and the container keeps restarting | Missing GUID | Recreate it with `-e GUID=YOUR-GUID` ([§6](#run)) |
+| `Cannot start: the GUID is not in a valid format`, repeated every few seconds | Typing error in the GUID | Copy the GUID again from [My Nodes](https://timpi.se/my-nodes.html) and recreate the container ([§6](#run)) |
+| `The coordinator does not know this node` | The GUID is not registered, or belongs to something else | Compare it with [My Nodes](https://timpi.se/my-nodes.html) |
 | Collector offline           | Dashboard delay                               | Check `docker logs`                                |
 | `0 domains` in a summary    | Workers are on large sites                    | Normal while pages crawled is above 0              |
 | `GeoCore busy` / `uploads interrupted` in the summary | A GeoCore is full or the connection dropped | Normal, nothing is lost; the pages are sent again |

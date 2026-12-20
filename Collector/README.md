@@ -1,6 +1,6 @@
 # 🔄 Timpi Collector — Docker
 
-**This is the supported way to run a Collector.** It's the only Collector build that receives updates.
+**This is the supported way to run a Collector.** For Windows there is also a native build, see [Other install paths](#other-install-paths).
 
 👉 **[Linux Docker Collector Guide](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/LinuxDocker.md)**
 
@@ -15,7 +15,7 @@ which keeps them secure — and they need **no inbound port**, so there's nothin
 ## What you need
 
 * A machine with Docker (Ubuntu is what the guide covers)
-* Your **GUID** from [timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+* Your **GUID** from [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)
 
 That's it. No GPU, no static IP, no open ports.
 
@@ -38,7 +38,7 @@ Watchtower covers every Timpi node on the machine. See
 ## Other install paths
 
 * **[Native Linux (systemd)](https://github.com/Timpi-official/Nodes/blob/main/Collector/legacy/LinuxNative-retired.md)** — ⚠️ retired, no longer updated. Migrate to Docker.
-* **[Windows](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/Windows.md)** — native v2 build, installs as a Windows service. No auto-updater: re-run the installer to update.
+* **[Windows](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/Windows.md)** — native build, installs as a Windows service. The Collector window tells you when a new version is ready to install.
 * **[Flux](https://github.com/Timpi-official/Nodes/blob/main/FluxDeployment/CollectorFluxDeployment.md)** — deploy on FluxCloud/FluxEdge.
 
 ---

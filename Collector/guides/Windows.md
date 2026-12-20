@@ -4,7 +4,7 @@
 
 By running a Collector, you help Timpi grow its decentralized data network — privately, securely, and without ads or tracking.
 
-This build is a **native Windows program**. It installs a background **Windows service** that starts automatically at boot, restarts itself if it ever crashes, and keeps crawling whether or not you are signed in. A small **Collector window** (operator UI) is included so you can start/stop the node, save your GUID, and watch the live log — but you don't need to keep it open for the node to run.
+This build is a **native Windows program**. It installs a background **Windows service** that starts automatically at boot, restarts itself if it ever crashes, and keeps crawling whether or not you are signed in. A small **Collector window** is included so you can start and stop the node, enter your GUID, set limits and see what it is doing — but you don't need to keep it open for the node to run.
 
 ---
 
@@ -25,7 +25,7 @@ This build is a **native Windows program**. It installs a background **Windows s
   * [5. Viewing Collector Logs](#-5-viewing-collector-logs)
   * [6. Expected Logs — what a healthy node looks like](#-6-expected-logs--what-a-healthy-node-looks-like)
   * [7. Start, Restart, or Stop the Collector Service](#-7-start-restart-or-stop-the-collector-service)
-  * [8. Access the Management Dashboard](#-8-access-the-management-dashboard)
+  * [8. See Your Nodes and Find Your GUID](#-8-see-your-nodes-and-find-your-guid)
   * [9. Register or Retrieve Your GUID](#-9-register-or-retrieve-your-guid)
   * [10. Updating the Collector](#-10-updating-the-collector)
 * [Troubleshooting](#-troubleshooting)
@@ -48,15 +48,15 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 ---
 
-**Version:** `v2` (native Windows build)
+**Version:** `2.1.0` (native Windows build)
 
 📦 **Installer type:** Native `.exe` (Windows Program) — installs a Windows service, no Docker required
 
-🖥 **Requirements:** Windows 10 / 11 (64-bit) · 2 CPU cores · 2 GB RAM · local administrator rights · outbound HTTPS to the Timpi network and the open web
+🖥 **Requirements:** Windows 10 / 11 (64-bit) · 2 CPU cores · 2 GB RAM · local administrator rights · outbound internet access: HTTP/HTTPS to the open web, and the Timpi network's own ports (such as 4014 and 4113)
 
 🔗 **Download:** [timpiwindowscollector-latest.zip](https://github.com/Timpi-official/Nodes/releases/latest/download/timpiwindowscollector-latest.zip) — always the newest release
 
-> 💡 The download is a `.zip`. Inside is a single Windows installer, `TimpiCollectorSetup-2.0.1.exe`. The .NET runtime is bundled — you do **not** need to install .NET or anything else first.
+> 💡 The download is a `.zip`. Inside is a single Windows installer, `TimpiCollectorSetup-2.1.0.exe`. The .NET runtime is bundled — you do **not** need to install .NET or anything else first.
 
 ---
 
@@ -83,7 +83,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 * Inside the extracted folder you'll see the installer:
 
   ```
-  TimpiCollectorSetup-2.0.1.exe
+  TimpiCollectorSetup-2.1.0.exe
   ```
 
   The release notes also list this installer's own SHA256, if you want to check it too.
@@ -92,13 +92,13 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 ### 🔹 2. Run the Installer
 
-1. **Double-click** the installer (e.g. `TimpiCollectorSetup-2.0.1.exe`).
+1. **Double-click** the installer (e.g. `TimpiCollectorSetup-2.1.0.exe`).
 
 2. Windows will show a **User Account Control (UAC)** prompt asking if you want to allow the app to make changes — click **Yes**. Administrator rights are required because the installer registers a Windows service.
 
    > 🛡️ If Windows SmartScreen shows a "Windows protected your PC" notice on the unsigned installer, click **More info → Run anyway**. See [Troubleshooting](#-troubleshooting) if your antivirus flags it.
 
-3. Accept the license / defaults. The default install location is:
+3. If you are asked for a folder, keep the suggested one:
 
    ```
    C:\Program Files\Timpi\Collector
@@ -106,10 +106,11 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 4. On the **System ID** page, **paste or type your GUID**.
 
-   *Your GUID connects this Collector to your Timpi account. You can get it from the [Node Management Dashboard](#-8-access-the-management-dashboard).*
-   *On a reinstall/upgrade, your existing GUID is pre-filled automatically. If you leave it blank, the service will install but won't start until you provide a GUID (via the Collector window, or by putting it in `guid.txt` — see below).*
+   ![The System ID page with an example GUID](images/windows-setup-guid.png)
 
-   
+   *Your GUID connects this Collector to your Timpi account. You can find it on [My Timpi nodes](#-8-see-your-nodes-and-find-your-guid).*
+   *When you update, your GUID is filled in automatically. If you leave it blank, the Collector is installed but won't start until you enter a GUID under **Settings** in the Collector window.*
+
 5. Optionally tick **Create a desktop shortcut**.
 
 6. Click **Install** and wait — it usually finishes in well under a minute.
@@ -132,19 +133,22 @@ This build is a **native Windows program**. It installs a background **Windows s
 ✅ Saves your **GUID** to
 `C:\Program Files\Timpi\Collector\guid.txt`
 
+✅ Keeps your **settings and page counter** in
+`C:\ProgramData\Timpi\Collector`, so they survive updates
+
 ✅ Installs the **Collector window** (operator UI) and Start Menu shortcuts:
 
 | Shortcut | Purpose |
 | --- | --- |
 | **Timpi Collector** | Opens the operator window (status, Start/Stop, live log) |
-| **Open Log Folder** | Opens the install folder where logs are written |
+| **Open Log Folder** | Opens the folder with all log files |
 | **Uninstall Timpi Collector** | Removes the program |
 
 *(A desktop shortcut for **Timpi Collector** is also created if you ticked that option.)*
 
 ✅ Adds Timpi Collector to Windows **"Apps & Features"** for easy uninstallation.
 
-🧩 *Note:* This native build runs entirely as a background **Windows service**. The Collector window is optional — closing it does **not** stop crawling. There is **no auto-updater** in this build; see [Updating the Collector](#-10-updating-the-collector).
+🧩 *Note:* The Collector runs entirely as a background **Windows service**. The window is optional — closing it does **not** stop crawling. From 2.1.0 the window tells you when a new version is ready; see [Updating the Collector](#-10-updating-the-collector).
 
 ---
 
@@ -154,19 +158,37 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 Open **Timpi Collector** from the Start Menu (or the desktop shortcut). Because it manages a Windows service, it launches elevated — accept the one UAC prompt.
 
-The window gives you everything you need at a glance:
+The window has two pages, **Overview** and **Settings**. **Start** and **Stop** are always at the top, next to the status.
 
-* **Status indicator** — a colored dot and label showing **Stopped / Starting / Running / Stopping**, plus an uptime counter. It polls the real Windows service every ~2 seconds, so it stays accurate even if you start/stop the service elsewhere (e.g. `services.msc`).
-* **GUID field** with **Save** and **Paste** buttons — paste your GUID and click **Save** to write it to `guid.txt`. If you change the GUID while the node is running, clicking **Start** transparently restarts the service so the new GUID takes effect.
-* **Start** / **Stop** buttons — these drive the Windows service directly.
-* **Open Log Folder** — opens the folder where the logs live.
-* **Live log** pane — streams the worker's log in real time.
-* **Checkboxes:**
-  * *Start collector when launcher opens* — auto-start the node whenever you open the window.
-  * *Minimize to tray on close* — clicking **X** hides the window to the system tray instead of closing it.
-* **System tray icon** — right-click for **Show / Start / Stop / Open Log Folder / Quit**.
+#### Overview
 
-> 💡 **Closing the window does not stop your node.** The Windows service keeps running in the background. To actually stop crawling, use the **Stop** button, the tray menu's **Stop**, or `services.msc`.
+![Overview page while the Collector is running](images/windows-overview.png)
+
+* **Status** — **Running**, **Stopped**, **Starting**, **Stopping** or **Not collecting**.
+  **Not collecting** means that the service is on but the Collector can't work right now, for example because the GUID is wrong or the Timpi network can't be reached. It keeps trying on its own; the live log says why.
+* **Pages crawled** — your total. **Reset counter** starts the visible number from zero; the total is always kept.
+* **Speed** — pages per minute.
+* **Workers** — how many are running. It is reported every 5 minutes, so it is empty right after a start.
+* **Uptime** — how long the Collector has been running.
+* **Pages per minute** — a chart of the last 30 minutes.
+* **Live log** — what the node is doing right now. **Open log folder** opens the log files.
+
+#### Settings
+
+![Settings page with an example GUID](images/windows-settings.png)
+
+* **GUID** — paste your GUID and click **Save**. If the Collector is already running, click **Stop** and **Start** to use the new one.
+* **Workers** and **Threads** — the most your computer may run. The network decides how many are used, never more than your limit. **0 = automatic**; the highest you can enter is 75 workers and 10 threads. A running Collector picks up a change within about 2 minutes; no restart is needed.
+* **Start collecting when this window opens** — on by default.
+* **Keep the launcher in the tray when the window is closed** — on by default. Clicking **X** then hides the window instead of closing it.
+
+#### Tray icon
+
+![Menu of the tray icon](images/windows-tray-menu.png)
+
+The icon next to the clock shows whether the Collector is running. **Double-click** it to open the window, or **right-click** for **Show / Start / Stop / Open Log Folder / Quit**. If you don't see it, click the small arrow (**^**) next to the clock.
+
+> 💡 **Closing the window or choosing Quit does not stop your node.** The Windows service keeps running in the background. To stop crawling, use **Stop**.
 
 ---
 
@@ -176,34 +198,27 @@ The Collector runs silently as a service. You can confirm it's working in any of
 
 #### 🪟 Option 1 – The Collector Window (Recommended)
 
-Open **Timpi Collector** and watch the **Live log** pane. New lines stream in as the node crawls.
+Open **Timpi Collector** and look at the **Live log** on the **Overview** page. It shows the latest lines at once and follows along as the node works.
 
 #### 📂 Option 2 – Open the log files directly
 
-Click **Open Log Folder** in the window (or the **Open Log Folder** Start Menu shortcut) to open:
+Click **Open log folder** in the window (or the **Open Log Folder** Start Menu shortcut). All logs are in one folder:
 
 ```
-C:\Program Files\Timpi\Collector\
+C:\Program Files\Timpi\Collector\logs\
+ ├── TimpiCollectorLogs<date>.log   ← Main log (what the Collector is doing)
+ ├── collector.err<date>.log        ← Starts, stops and crashes
+ └── update<date>.log               ← Update checks
 ```
 
-Log files:
+Old log files are removed automatically. The main log keeps at most 7 files of 20 MB each.
 
-```
-C:\Program Files\Timpi\Collector\
- ├── TimpiCollectorLogs<date>.log     ← Main worker log (normal activity + metrics)
- └── logs\
-      └── collector.err<date>.log     ← Crash backstop (only meaningful if something goes wrong)
-```
+*Updated from 2.0.x? Your older `TimpiCollectorLogs` files are still in `C:\Program Files\Timpi\Collector`.*
 
-* **`TimpiCollectorLogs<date>.log`** (e.g. `TimpiCollectorLogs20260720.log`) is the primary log — daily-rolling, capped at 50 MB with 7 files retained.
-* **`logs\collector.err<date>.log`** captures raw error output from the service host. On a healthy node it usually contains only a single "Collector host starting collector process." line.
-
-Logs self-prune (roughly ~420 MB worst case across both streams) — no cleanup task is needed.
-
-#### 🧑‍💻 Option 3 – Tail the log in PowerShell
+#### 🧑‍💻 Option 3 – Follow the log in PowerShell
 
 ```powershell
-Get-Content "C:\Program Files\Timpi\Collector\TimpiCollectorLogs$(Get-Date -Format yyyyMMdd).log" -Tail 50 -Wait
+Get-ChildItem "C:\Program Files\Timpi\Collector\logs\TimpiCollectorLogs*.log" | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content -Tail 50 -Wait -Encoding UTF8
 ```
 
 Press **Ctrl + C** to stop watching.
@@ -212,57 +227,40 @@ Press **Ctrl + C** to stop watching.
 
 ### 🔹 6. Expected Logs — what a healthy node looks like
 
-When the service starts, the worker registers with a Coordinator, receives its domain list, and begins crawling. A healthy startup looks like this (your GUID and the coordinator node addresses will differ):
+A healthy start looks like this (your GUID, server and numbers will differ):
 
 ```
-2026-07-20 15:07:10 [WRN] Collector was started
-2026-07-20 15:07:11 [INF] The response was successful: Collector found on http://tapcore1.timpi.network:4014/
-2026-07-20 15:07:11 [INF] Currently on version 2.0.1
-2026-07-20 15:07:11 [INF] Logging level: Information
-2026-07-20 15:07:11 [INF] Trying to send keep alive to http://tap28.timpi.network:4014
-2026-07-20 15:07:12 [INF] Successfully send alive to Coordinator http://tap28.timpi.network:4014
-2026-07-20 15:07:12 [WRN] Coordinator updated workers: 1 -> 10
-2026-07-20 15:07:12 [WRN] Coordinator updated connections: 5 -> 2
-2026-07-20 15:07:12 [INF] http://<coordinator-node>.timpi.network:4013, ... (GeoCore / node list)
-2026-07-20 15:07:12 [WRN] Updated public suffix list (10206 -> 10259 entries)
-2026-07-20 15:07:53 [INF] Got domains from http://<coordinator-node>.timpi.network:4013
+2026-12-19 23:54:14.324 +01:00 [INF] Collector 2.1.0 was started on Microsoft Windows 10.0.19045 (data folder C:\ProgramData\Timpi\Collector, logs in C:\Program Files\Timpi\Collector\logs)
+2026-12-19 23:54:15.311 +01:00 [INF] Currently on version 2.1.0, logging level Information
+2026-12-19 23:54:15.840 +01:00 [INF] Connected to coordinator http://tap14.timpi.network:4014 as 1a2b3c4d…
+2026-12-19 23:54:15.842 +01:00 [INF] Workers set by the coordinator: 2
+2026-12-19 23:54:15.843 +01:00 [INF] Threads per worker set by the coordinator: 2
 ```
 
-> ℹ️ **About the version number.** The `Currently on version 2.0.1` line is the Timpi **network version** your collector reports to the coordinator — the network uses it to confirm your node is on a reward-eligible build. It matches your installed package version (`2.0.1`), so seeing `2.0.1` here is correct and expected.
-
-Then the node settles into a steady stream of per-domain crawl activity:
+After that the log is quiet on purpose. You get **one summary every 5 minutes**:
 
 ```
-2026-07-20 15:07:59 [WRN] [metrics] viktos.com progress ok=1 soft=0 hard=0 skipped=0 elapsed=0.9s pages/s=1.09 fail%=0.0 avgLatencyMs=301 crawlDelayMs=500
-2026-07-20 15:08:01 [WRN] [metrics] agoetzfilm.com finished ok=1 soft=0 hard=0 skipped=0 elapsed=3.0s pages/s=0.34 fail%=0.0 avgLatencyMs=340 crawlDelayMs=500
-2026-07-20 15:08:12 [WRN] [metrics] viktos.com progress ok=10 soft=0 hard=0 skipped=0 elapsed=13.8s pages/s=0.72 fail%=0.0 avgLatencyMs=2211 crawlDelayMs=3316
-2026-07-20 15:08:22 [WRN] [dns] mississauga-gasoline-prices.example.com: DNS pre-resolution failed; skipping domain.
-2026-07-20 15:08:27 [INF] Got domains from http://<coordinator-node>.timpi.network:4107
+2026-12-19 23:59:15.890 +01:00 [INF] Last 5 min: 3 domains (+1 skipped, no DNS), 96 pages crawled, 59 pages delivered in 2 uploads; workers 2/2; upload queue empty
 ```
 
-**How to read the `[metrics]` line** — one is emitted per domain as it progresses and again when it finishes:
-
-| Field | Meaning |
+| Part | Meaning |
 | --- | --- |
-| `ok` | Pages fetched successfully |
-| `soft` | Soft failures (per-URL HTTP errors like 404) |
-| `hard` | Hard failures (DNS / SSL / connection / timeout) |
-| `skipped` | URLs skipped (robots.txt, `noindex`, or duplicate content) |
-| `elapsed` | Time spent on this domain |
-| `pages/s` | Crawl rate for the domain |
-| `fail%` | Percentage of attempts that failed |
-| `avgLatencyMs` | Average page response time |
-| `crawlDelayMs` | Current adaptive per-host delay (rises automatically on slower sites, capped at 5 s) |
+| `domains` | Websites finished in those 5 minutes. `0 domains` is normal while pages are still crawled: large sites take longer. `skipped, no DNS` are names that do not resolve right now, also normal |
+| `pages crawled` | Pages fetched |
+| `pages delivered` | Pages sent to the Timpi network. They are sent in batches, so the number differs from pages crawled |
+| `workers 2/2` | Workers running / workers wanted |
+| `upload queue` | Pages waiting to be sent. `empty` is best; a short queue now and then is normal |
 
-**Other normal lines you'll see:**
+**Other normal lines:**
 
-* `[dns] <domain>: DNS pre-resolution failed; skipping domain.` — a dead, parked, or non-existent domain caught quickly (in ~1.5 s) instead of hanging. This is expected and healthy.
-* `Coordinator updated workers` / `Coordinator updated connections` — the network is tuning how hard your node works. Normal.
-* `Successfully send alive to Coordinator` — your regular keep-alive/heartbeat. Normal.
+* `Workers: your MaxWorkers limit caps it` / `Threads per worker: your MaxThreads limit caps it` — your own limit from **Settings** is in use.
+* `GeoCore busy … (normal, retried)` — the receiving server was busy and the upload was retried.
+* `… uploads interrupted (network, retried)` — the connection dropped during an upload. Nothing is lost; the pages are sent again.
+* `Collector stopping (service stop requested)` — you, an update or Windows stopped the Collector.
 
-**What you should NOT see on a healthy node:** repeated `[ERR]`/`[FATAL]` lines, or a `[host] FATAL: installation is corrupt` line in `collector.err`. If you do, see [Troubleshooting](#-troubleshooting).
+Only the first 8 characters of your GUID are written to the log.
 
-> ℹ️ On some systems numbers use a comma as the decimal separator (e.g. `elapsed=0,9s`) — that's just your Windows regional format and is harmless.
+**What you should NOT see on a healthy node:** repeated red lines in the live log, or `FATAL` in `collector.err`. If you do, see [Troubleshooting](#-troubleshooting).
 
 ---
 
@@ -288,33 +286,27 @@ sc query "Timpi Collector"
 
 A running node reports `STATE : 4  RUNNING`.
 
-🧩 *Tip — turning up the logging.* `C:\Program Files\Timpi\Collector\CollectorSettings.json` holds a
-single setting, the log level:
+🧩 *Tip — turning up the logging.* The log level is stored in
+`C:\ProgramData\Timpi\Collector\CollectorSettings.json`, next to your limits:
 
 ```json
-{"LogLevel":"Information"}
+"LogLevel": "Information"
 ```
 
 Valid values, quietest to noisiest: `Error`, `Warning`, `Information` (default), `Debug`, `Verbose`.
-Set it to `Verbose` while troubleshooting, restart the service, and put it back to `Information`
-afterwards — `Verbose` fills the log quickly. You can also change it from the Management Dashboard.
+Change only that word, restart the service, and put it back to `Information` afterwards — `Debug` and
+`Verbose` fill the log quickly.
 
-⚠️ Don't delete this file or leave it invalid. If the Collector cannot read it, it falls back to
-`Error`, which hides the normal `[metrics]` crawl lines and makes a healthy node look silent.
+⚠️ Don't delete this file or leave it invalid: it also holds your limits.
 
 ---
 
-### 🔹 8. Access the Management Dashboard
+### 🔹 8. See Your Nodes and Find Your GUID
 
-You can manage your node from your browser:
+* 👉 **[My Timpi nodes](https://timpi.se/my-nodes.html)** — connect the wallet that holds your Node Access NFT to see your nodes and their GUIDs. It only reads; nothing is signed and no funds move.
+* 👉 **[Node Monitor](https://timpi.se/node-monitor.html)** — check whether your node is online.
 
-👉 [https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)
-
-From here you can:
-
-* Monitor performance and uptime
-* Adjust worker / thread / connection settings
-* View logs and node statistics
+You change the limits for workers and threads in the Collector window, under **Settings**.
 
 ---
 
@@ -324,21 +316,23 @@ If you haven't set up your node yet, register to get your GUID here:
 
 📘 **Guide:** [Register Your Timpi Node (GUID Setup)](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)
 
-Your GUID appears under your profile on the **Timpi Node Management Dashboard**. You normally enter it once during installation and it's saved automatically to `guid.txt`.
+Your GUID is shown on **[My Timpi nodes](https://timpi.se/my-nodes.html)**. You normally enter it once during installation and it's saved automatically to `guid.txt`.
 
-**To change the GUID later:** open the Collector window, paste the new GUID, and click **Save** (then **Start**/**Restart**). Alternatively, edit `C:\Program Files\Timpi\Collector\guid.txt` and restart the **Timpi Collector** service.
+**To change the GUID later:** open the Collector window, go to **Settings**, paste the new GUID and click **Save**. Then click **Stop** and **Start** to use it.
 
 ---
 
 ### 🔹 10. Updating the Collector
 
-This build does **not** include an automatic updater. To update to a newer release:
+**From 2.1.0 the Collector tells you when a new version is available.** It checks every 6 hours, downloads the new installer in the background and verifies its SHA256. The Collector window then shows *"Version … is ready to install (downloaded & verified)"*. Nothing is installed until you click **Install & restart**. The Collector is back on its own after about half a minute.
 
-1. Download the latest installer from the [Releases page](https://github.com/Timpi-official/Nodes/releases) — always take the newest `collector-*` release, and verify its SHA256 as in step 1.
-2. Run it. The installer detects your existing installation, stops the old service, replaces the files, and re-registers the service.
-3. Your **GUID is preserved** — it's pre-filled on the GUID page, so just click through.
+**Coming from 2.0.x, or prefer to do it by hand?**
 
-You do not need to uninstall first; installing over the top performs a clean in-place upgrade. Your worker logs are kept across upgrades.
+1. Download the newest version as in [step 1](#-1-download-the-installer) and verify its SHA256.
+2. Run it. You do not need to uninstall or stop anything first: the installer stops the old version, replaces it and starts the new one.
+3. Your **GUID, limits and page counter are kept**. The GUID is pre-filled, so just click through.
+
+If you cancel the installer halfway, the version you had is started again.
 
 ---
 
@@ -351,13 +345,24 @@ The executables are single-file, self-contained .NET binaries and are currently 
 The window requires administrator rights. Approve the UAC prompt when it appears. If you launched it without elevation and nothing happened, right-click the shortcut → **Run as administrator**.
 
 **Service is installed but won't stay running / status stays "Stopped".**
-Check `C:\Program Files\Timpi\Collector\logs\collector.err<date>.log`. A line like `[host] FATAL: installation is corrupt — TimpiCollector.exe is missing` means the install is incomplete — re-run the installer to repair it. Also make sure a valid GUID is present in `guid.txt`; without one the worker exits.
+Open the newest `collector.err<date>.log` in `C:\Program Files\Timpi\Collector\logs`. A line like `[host] FATAL: installation is corrupt — TimpiCollector.exe is missing` means the install is incomplete — re-run the installer to repair it. Also make sure a GUID is entered under **Settings**; without one the Collector cannot start. If the log says `the GUID is not in a valid format`, see below.
+
+**The status says `Not collecting`, and the log says `The coordinator does not know this node` or `check the GUID`.**
+The GUID is mistyped, or the node is not registered yet. (The "Timpi node management page" in these messages means [My Timpi nodes](#-8-see-your-nodes-and-find-your-guid).) The Collector keeps trying on its own, so a line that goes away again needs no action. If it stays: compare the GUID under **Settings** with the one on that page, correct it, click **Save**, then **Stop** and **Start**.
+
+![A line in the live log when the GUID is not registered](images/windows-log-error.png)
+
+**The log says `the GUID is not in a valid format`.**
+Something is missing or wrong in the GUID. It has 36 characters: groups of 8-4-4-4-12 letters and digits with hyphens between them. Copy all of it again, paste it under **Settings**, click **Save**, then **Stop** and **Start**.
+
+**The log says `guid.txt is empty or damaged`.**
+This can happen after a power cut. Open the Collector window: if it still remembers your GUID, it restores the file and starts the Collector on its own. If the GUID box under **Settings** is empty, or the live log keeps repeating the message, paste your GUID there and click **Save**. The Collector then starts by itself within 5 minutes; click **Stop** and then **Start** if you don't want to wait. Until then the status says **Not collecting**. The page counter in the window may also start again from 0.
+
+**The log says `WARNING: collector stopped unexpectedly`.**
+The Collector crashed and was restarted automatically. A single line is nothing to worry about. If it keeps coming back, contact support and include the log files.
 
 **Node runs but shows no rewards / doesn't appear online.**
-Confirm the GUID in `guid.txt` matches the one on your Management Dashboard, and that outbound HTTPS to the Timpi network isn't blocked by a firewall. The log should show `Successfully send alive to Coordinator`.
-
-**Lots of `[dns] ... skipping domain` lines.**
-This is normal — those are dead/parked domains being skipped quickly. It is not an error.
+Confirm that the GUID under **Settings** matches the one on [My Timpi nodes](#-8-see-your-nodes-and-find-your-guid), and that a firewall isn't blocking outbound traffic to the Timpi network. The log should show `Connected to coordinator`.
 
 ---
 
@@ -380,9 +385,11 @@ You can uninstall the Timpi Collector just like any other Windows app. Uninstall
 
 ✅ This removes:
 
-* All installed files
+* All program files, including `guid.txt` and the logs
 * The background **Timpi Collector** service
 * The Start Menu (and desktop) shortcuts
+
+Your settings and page counter stay in `C:\ProgramData\Timpi\Collector`, so a later reinstall continues where you left off. Delete that folder yourself if you want to remove everything.
 
 ---
 
@@ -391,11 +398,12 @@ You can uninstall the Timpi Collector just like any other Windows app. Uninstall
 | Feature | Description |
 | --- | --- |
 | 🪟 **Native Windows service** | Runs headless in the background via the Windows Service Control Manager; auto-starts at boot and self-restarts on crash |
-| 🖥 **Collector window** | Optional operator UI to Start/Stop, save your GUID, and watch the live log — closing it does not stop the node |
+| 🖥 **Collector window** | Status, pages crawled, speed, limits and live log — closing it does not stop the node |
 | 🧾 **GUID prompt** | Enter or paste your GUID during installation; changeable later from the window or `guid.txt` |
 | 📦 **Self-contained** | .NET 10 runtime bundled — no separate .NET install required |
-| 🚫 **No auto-updater** | Update by downloading and re-running the latest installer (GUID preserved) |
+| 🔔 **Update notice** | The window tells you when a new version has been downloaded and checked; you choose when to install it |
 | 📂 **Install path** | `C:\Program Files\Timpi\Collector` |
-| 📝 **Logs** | `TimpiCollectorLogs<date>.log` in the install folder; crash backstop in `logs\collector.err<date>.log` |
-| 💻 **Web Dashboard** | Manage workers, threads, and performance online |
+| 💾 **Settings and counter** | `C:\ProgramData\Timpi\Collector` — kept across updates |
+| 📝 **Logs** | All in `C:\Program Files\Timpi\Collector\logs` |
+| 🌐 **My Timpi nodes** | See your nodes and their GUIDs online |
 | 🌐 **GUID Registration** | Register and view your GUID at [RegisterNodes.md](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md) |

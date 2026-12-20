@@ -43,8 +43,8 @@ Type the command in Discord and a small form opens. Fill it in, press submit.
 
 ## What you need
 
-**Your GUID** — find it in your dashboard at
-[timpi.com/node/v2/management](https://timpi.com/node/v2/management), or read it off the machine:
+**Your GUID** — find it on
+[timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) (connect the wallet that holds the NFT), or read it off the machine:
 
 ```bash
 sudo docker inspect <container-name> --format '{{range .Config.Env}}{{println .}}{{end}}' | grep GUID
@@ -115,9 +115,10 @@ Fill in your **GUID** — no port, since Collectors don't accept inbound connect
 > 💡 **ACTIVE means the heartbeat is fresh — not that it's crawling.** To confirm work is flowing, ask the
 > node itself:
 > ```bash
-> sudo docker logs timpi-collector --since 1h | grep -c "finished ok"
+> sudo docker logs timpi-collector --since 20m | grep "Last 5 min" | tail -3
 > ```
-> Any number above 0 means it's crawling. A Collector can be up, reachable and still fetch nothing.
+> Pages crawled and delivered above 0 means it's crawling. A Collector can be up, reachable and still fetch nothing.
+> On Windows, look for the same lines in the **Live log** of the Collector window.
 
 ---
 
@@ -143,7 +144,7 @@ counts, and how you rank against others in your tier.
 | 🟡 **SHARED PORT — CHECK SETUP** | *(GeoCore)* Several GeoCores on this IP use the same port. At most one of them earns. |
 | 🟡 **CHECK CONNECTIVITY** | Answering calls, but the heartbeat is aging. Still earning — keep an eye on it. |
 | 🔴 **NOT EARNING** | Not seen by any coordinator, or offline. Check the GUID first, then the container. |
-| 🔴 **NOT FOUND** | The GUID isn't in the registry. Usually a typo — copy it from your dashboard. |
+| 🔴 **NOT FOUND** | The GUID isn't in the registry. Usually a typo — copy it from [My Timpi nodes](https://timpi.se/my-nodes.html). |
 | ⚠️ **WRONG NODE TYPE** | This GUID is a different node type — use the matching checker. |
 | ❔ **COULDN'T VERIFY** | Timpi's cluster couldn't be reached. Temporary — try again in a minute. |
 

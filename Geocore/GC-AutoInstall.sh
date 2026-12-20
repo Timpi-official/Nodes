@@ -13,7 +13,7 @@ read -p "GUID: " GUID
 
 # 📍 Prompt for location (Country/City)
 unset COUNTRY CITY LOCATION
-echo -e "\n📍 Let's enter your **location**"
+echo -e "\n📍 Let's enter your location"
 while [[ -z "$COUNTRY" ]]; do
   read -p "🌍 Country (Example: Sweden, Germany, United States): " COUNTRY
 done

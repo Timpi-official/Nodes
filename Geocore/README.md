@@ -25,8 +25,8 @@ Lightweight. Fast. Privacy-focused.
 9. [Run Multiple GeoCores](#s9-multiple)
 10. [Monitor Logs](#s10-logs)
 11. [Expected Logs & Outputs](#s11-expected)
-   * [11.1 Disk protection: Running / Paused / Emergency](#s11-1-disk)
-   * [11.2 Normal warnings you can ignore](#s11-2-normal)
+    * [11.1 Disk protection: Running / Paused / Emergency](#s11-1-disk)
+    * [11.2 Normal warnings you can ignore](#s11-2-normal)
 12. [Docker Parameter Reference](#s12-params)
 13. [Troubleshooting (incl. Clean Slate / Reset)](#s13-troubleshooting)
 14. [Upcoming Feature](#s14-upcoming)
@@ -163,40 +163,9 @@ It then launches GeoCore and, if you said yes, sets up Watchtower so the node ke
 
 #### ✅ Example run
 
-```text
-🌐 Timpi GeoCore Setup Script
+![The install script asks for port, GUID, location and automatic updates](images/geocore-install.png)
 
-➡️ Enter the port for GeoCore (Default: 4013)
-GeoCore Port: 4013
-
-🆔 Enter your GUID (Found in your Timpi dashboard)
-GUID: YOUR-ACTUAL-GUID-HERE
-
-📍 Let's enter your location
-🌍 Country: Sweden
-🏙️ City: Stockholm
-✅ Location set to: Sweden/Stockholm
-
-🔄 Automatic updates keep your GeoCore on the latest version — no manual upgrades.
-Enable automatic updates? [Y/n]: Y
-
-🚀 Launching GeoCore container...
-latest: Pulling from timpiltd/timpi-geocore
-Status: Downloaded newer image for timpiltd/timpi-geocore:latest
-
-✅ GeoCore is now running on port 4013
-🧾 Container ID: 8088f4e69d56...
-
-🔄 Enabling automatic updates (Watchtower)...
-✅ Watchtower active — GeoCore (and any other labelled Timpi nodes on this machine) will auto-update on new releases.
-
-────────────────────────────────────────────
-📦 GeoCore setup complete (container: geocore, port 4013).
-🔄 Auto-updates: ON. Watchtower checks Docker Hub about once an hour and updates
-   this node automatically when Timpi releases a new version (your GUID, port and
-   data are kept). Check it:  sudo docker logs watchtower
-────────────────────────────────────────────
-```
+The Docker download lines between "Launching" and "is now running" are left out of the picture.
 
 ➡️ Next: **[6.3 Open Your Port](#s6-3-port)**, then check your logs in **[§10](#s10-logs)**.
 
@@ -466,8 +435,8 @@ Starting TimpiDataCom...
 Starting TimpiGeoCore...
 INFO: GeoCore is running on the main network
 GeoCore: Production mode detected.
-INFO: DEBUG_LEVEL not set, using the default (warnings only)
-INFO: LOG_FOLDER not set, using the default /var/timpi
+INFO: DataCom log folder: /var/timpi (standard)
+INFO: GeoCore log level: Warning (standard)
 Environment variable 'GUID' found - <YOUR-GUID>.
 GeoCore: ConnectionPort port = 4013
 Environment variable 'LOCATION' found - Sweden/Stockholm.
@@ -478,6 +447,8 @@ INFO: disk guard Unknown -> Running: spool 0 MB, free 12172 MB (pause at spool 7
       Now listening on: http://[::]:4013
       Application started. Press Ctrl+C to shut down.
 ```
+
+![Log of a GeoCore 2.1.0 that started correctly](images/geocore-startup.png)
 
 > 💡 **Your version is the first number:** `GeoCore version 2.1.0`. The "server offers 1.2.0" part is an old built-in
 > update check that Timpi no longer uses (updates come through Docker / Watchtower, [§7](#s7-autoupdate)) — it is
@@ -516,7 +487,7 @@ another reason), it protects itself instead of crashing. Every change is one log
 | State | What it means | What you do |
 | ----- | ------------- | ----------- |
 | `Running` | Normal. | Nothing. |
-| `Paused` | Too many pages waiting, or free disk low. New crawl jobs and uploads are refused; collectors keep their pages and send them to another GeoCore. Delivery continues. **Your node still counts as online.** | Nothing — it goes back to `Running` by itself once the backlog is delivered. If it stays paused for hours, free up disk space. |
+| `Paused` | Too many pages waiting, or free disk low while pages are waiting. New crawl jobs and uploads are refused; collectors keep their pages and send them to another GeoCore. Delivery continues. **Your node still counts as online.** | Nothing — it goes back to `Running` by itself once the backlog is delivered. If it stays paused for hours, free up disk space. |
 | `Emergency` | Free disk almost gone (≤ 500 MB). The oldest waiting files are removed so the machine keeps working. | Free up disk space (`df -h`). It recovers by itself. |
 
 Example:
@@ -525,6 +496,11 @@ Example:
 INFO: disk guard Running -> Paused: spool 760 MB, free 9400 MB (pause at spool 750 MB / free 1200 MB, resume below 400 MB; crawl intake paused; ... recovery is automatic)
 INFO: disk guard Paused -> Running: spool 380 MB, free 9800 MB (...; crawl intake running)
 ```
+
+The same lines from a test machine whose disk was filled on purpose — it recovered by itself. (Low free disk alone does not pause the node; it pauses only when its own waiting pages take part of the space, so
+`Running` with little free disk is normal.)
+
+![Disk guard going from Running to Emergency, Paused and back to Running](images/geocore-disk-guard.png)
 
 ---
 

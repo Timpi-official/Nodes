@@ -45,7 +45,7 @@ if [[ "$ENABLE_WT" =~ ^[Yy] ]]; then
 fi
 
 # ⬇️ Download the image FIRST, so a failed download never leaves you without a running node
-echo -e "\n⬇️ Downloading GeoCore (about 2.2 GB on disk)..."
+echo -e "\n⬇️ Downloading GeoCore (about 0.8 GB on disk)..."
 if ! sudo docker pull timpiltd/timpi-geocore:latest; then
   echo -e "\n❌ The download failed — nothing was changed. Check the internet connection and free disk"
   echo -e "   space (df -h), then run this script again."

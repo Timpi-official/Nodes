@@ -72,7 +72,7 @@ GeoCore is lightweight, Docker-based, and ideal for 24/7 operation.
 | OS        | **Ubuntu 22.04 LTS (native)** |
 | CPU       | 4 cores                       |
 | RAM       | 8 GB                          |
-| Storage   | **10 GB free** on the disk that holds Docker (`/var/lib/docker`) — the image is about 2.2 GB, an update briefly needs room for two, and GeoCore keeps waiting pages there |
+| Storage   | **10 GB free** on the disk that holds Docker (`/var/lib/docker`) — the image is about 0.8 GB, an update briefly needs room for two, and GeoCore keeps waiting pages there (up to 750 MB) and pauses below 1.2 GB free |
 | Bandwidth | 50 Mbps                       |
 | Uptime    | 95%+                          |
 | Port      | **4013/TCP (default)**        |

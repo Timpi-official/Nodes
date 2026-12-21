@@ -1,13 +1,13 @@
-# 🌐 Timpi GeoCore Node – Official Community Guide
+# Timpi GeoCore Node – Official Community Guide
 
-Run a **GeoCore Node** to help power Timpi's decentralized, location-aware routing infrastructure.
-Lightweight. Fast. Privacy-focused.
+Run a **GeoCore Node** to help power Timpi's decentralized search index. GeoCore collects the pages that
+Collector nodes crawl in your region and delivers them to Timpi's index.
 
 <img width="1509" height="850" src="https://github.com/user-attachments/assets/7b69280a-a77b-46d3-85d0-88b517c097bb" />
 
 ---
 
-# 📘 Table of Contents
+# Table of Contents
 
 1. [What Is a GeoCore Node?](#s1-intro)
 2. [System Requirements](#s2-requirements)
@@ -41,23 +41,22 @@ Lightweight. Fast. Privacy-focused.
 
 A **GeoCore Node** powers Timpi's decentralized network by:
 
-* announcing your physical region (e.g., `Sweden/Stockholm`)
-* connecting to the TAP (Timpi Access Point)
-* routing search traffic to the nearest Guardians
-* improving global decentralization and performance
+* announcing your physical region (e.g., `Sweden/Stockholm`) to the TAP (Timpi Access Point)
+* receiving crawl jobs and crawled pages from the Collector nodes that use it
+* delivering those pages to Timpi's index, and reporting finished domains to Timpi's crawl queue
 
 GeoCore is lightweight, Docker-based, and ideal for 24/7 operation.
 
-> 🆕 **New in this guide:** GeoCore now **updates itself automatically** (via Watchtower). Set it up once
+> **New in this guide:** GeoCore now **updates itself automatically** (via Watchtower). Set it up once
 > and you'll never chase manual updates again — see [§7](#s7-autoupdate).
 >
-> 🆕 **GeoCore 2.1.0:** built-in **disk protection** (the node pauses instead of crashing when the disk fills up —
+> **GeoCore 2.1.0:** built-in **disk protection** (the node pauses instead of crashing when the disk fills up —
 > see [§11.1](#s11-1-disk)), much quieter logs, and the node **finds Timpi's DNS servers by itself** — the
 > `--dns` flags are no longer needed.
 
 ---
 
-> ✅ **Short version:** get your GUID on [My Nodes](https://timpi.se/my-nodes.html) ([§4](#s4-guid)) → install
+> **Short version:** get your GUID on [My Nodes](https://timpi.se/my-nodes.html) ([§4](#s4-guid)) → install
 > Docker ([§5](#s5-docker)) → run the install script ([§6.1](#s6-1-auto)) → open your port ([§6.3](#s6-3-port)) →
 > click **Check now** on My Nodes ([§6.4](#s6-4-check)). The rest of the guide is reference for later.
 
@@ -87,11 +86,15 @@ GeoCore is lightweight, Docker-based, and ideal for 24/7 operation.
 
 Timpi officially supports:
 
-✔ Ubuntu 22.04 LTS  ✔ Native Docker  ✔ FluxOS Marketplace deployments
+* Ubuntu 22.04 LTS
+* Native Docker (not Snap)
+* FluxOS Marketplace deployments
 
-Not supported (community-only):
+Not officially supported (the community may help, Timpi support can't):
 
-❌ Windows, WSL, macOS  ❌ Proxmox LXC  ❌ Other Linux distributions
+* Windows, WSL, macOS
+* Proxmox LXC
+* Other Linux distributions
 
 ---
 
@@ -125,10 +128,10 @@ A GUID looks like this (yours is different):
 1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
 ```
 
-> 🔒 My Nodes shows only the nodes in the wallet you signed in with. Each NFT has exactly one GUID: if you
+> My Nodes shows only the nodes in the wallet you signed in with. Each NFT has exactly one GUID: if you
 > reinstall a node, use the GUID it already has instead of creating a new one.
 > Bought the NFT? It keeps its GUID, so copy that one. Listed for sale, or a brand-new wallet on a phone? See the
-> notes in the [registration guide](../Registration/RegisterNodes.md#-important-notes).
+> notes in the [registration guide](../Registration/RegisterNodes.md#important-notes).
 
 ---
 
@@ -162,14 +165,14 @@ sudo systemctl --no-pager status docker     # expect: active (running)
 sudo usermod -aG docker $USER     # then log out and back in
 ```
 
-> ⚠️ **Don't use Snap Docker** — it can't give containers the access GeoCore needs. If you installed Docker via
+> **Don't use Snap Docker** — it can't give containers the access GeoCore needs. If you installed Docker via
 > Snap, remove it (`sudo snap remove docker`) and use the steps above.
 
 ---
 
 <a id="s6-install"></a>
 
-# 🔵 6. Install GeoCore
+# 6. Install GeoCore
 
 Two ways — pick one:
 
@@ -190,16 +193,21 @@ The script asks for your **port**, **GUID**, **location** (where the server is; 
 country and city of its data center) and whether to **enable auto-updates** (recommended). It downloads GeoCore,
 starts it as a container named `geocore` and, if you said yes, sets up Watchtower so the node keeps itself up to date.
 
-> ♻️ Running the script again is safe: it replaces the container `geocore` with the same GUID and data. It also
-> replaces an existing container named `watchtower` with one that covers all Timpi nodes on the machine.
+> **Running the script again** (to change the port or location, or to update): it shows the current port, GUID
+> and location in `[brackets]`; press Enter to keep them. It downloads the new image first and then replaces the
+> container `geocore`, so the node is offline for a few seconds; the data in `/var/timpi` is kept. If the new
+> container can't start (for example, the new port is already in use), it starts the previous container again, unchanged.
+> Choosing **Yes** for updates replaces an existing container named `watchtower` with one that watches the standard
+> Timpi container names listed in [§7.1](#s7-1-existing).
+>
+> **Wrong GUID?** The script waits up to two minutes for GeoCore to register with Timpi. If GeoCore keeps
+> restarting instead, the script says so and shows the reason, usually `GeoCore not found` (see [§13](#s13-troubleshooting)).
 
-#### ✅ Example run
+#### Example run
 
 ![The install script asks for port, GUID, location and automatic updates](images/geocore-install.png)
 
-The Docker download lines are left out of the picture.
-
-➡️ Next: **[6.3 Open Your Port](#s6-3-port)** and **[6.4 Check](#s6-4-check)**.
+Next: **[6.3 Open Your Port](#s6-3-port)** and **[6.4 Check](#s6-4-check)**.
 
 ---
 
@@ -225,12 +233,12 @@ sudo docker run -d \
   timpiltd/timpi-geocore:latest
 ```
 
-> 📡 **About DNS:** no `--dns` flags are needed. At startup GeoCore looks up Timpi's DNS servers by name
+> **About DNS:** no `--dns` flags are needed. At startup GeoCore looks up Timpi's DNS servers by name
 > (`ns1`/`ns2.timpi.com`) and uses them, so if Timpi ever moves them your node follows automatically. The first log
 > line shows what it picked, e.g. `DNS: using 100.42.180.29 100.42.180.99 1.1.1.1 (from ns1/ns2.timpi.com)`.
 > Already running with `--dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1`? That keeps working — nothing to change.
 
-➡️ After a manual install, turn on **[auto-updates (§7)](#s7-autoupdate)** so you never have to update by hand.
+After a manual install, turn on **[auto-updates (§7)](#s7-autoupdate)** so you never have to update by hand.
 
 ---
 
@@ -249,7 +257,8 @@ sudo ufw allow 4013/tcp
 **2a. Rented server / VPS:** also open the port in your provider's firewall or "security group" in their web panel,
 if they have one (TCP 4013, from anywhere).
 
-**2b. At home:** in your router, forward the port to this machine's local IP address (`hostname -I` shows it):
+**2b. At home:** in your router, forward the port to this machine's local IP address. `hostname -I` lists it
+first; it usually starts with `192.168.` or `10.`. Ignore addresses starting with `172.17.`: those belong to Docker.
 
 ```text
 External:4013 → Internal:4013 (TCP) → this machine's local IP
@@ -257,7 +266,7 @@ External:4013 → Internal:4013 (TCP) → this machine's local IP
 
 Give the machine a fixed local IP in the router, or the forwarding breaks when it gets a new one.
 
-> ⚠️ Some internet providers don't give you a public IP (called CGNAT): port forwarding then can't work. If the
+> Some internet providers don't give you a public IP (called CGNAT): port forwarding then can't work. If the
 > check below fails although the forwarding is right, ask your provider for a public IP, or use a VPS.
 
 ---
@@ -279,15 +288,15 @@ Nodes shows each night's result for this month.
 
 <a id="s7-autoupdate"></a>
 
-# 🟢 7. Auto-Updates (How Your Node Stays Current)
+# 7. Auto-Updates (How Your Node Stays Current)
 
 Timpi ships new GeoCore versions to `timpiltd/timpi-geocore:latest`. With **auto-updates on**, your node
 picks them up by itself — usually within an hour — and you never run manual upgrade steps again.
 
-* Used **Automatic Install (6.1)** and chose **Yes**? ✅ You're already set — nothing more to do.
+* Used **Automatic Install (6.1)** and chose **Yes**? You're already set — nothing more to do.
 * Did a **Manual Install (6.2)**, or already have a node running? → follow [7.1](#s7-1-existing) below.
 
-> 🔁 **Nothing to remove yourself.** When a new version is out, Watchtower stops your old container, pulls the
+> **Nothing to remove yourself.** When a new version is out, Watchtower stops your old container, pulls the
 > new image, recreates it with the **same GUID, port and data**, and deletes the old image — all automatically.
 
 ---
@@ -335,7 +344,8 @@ sudo docker run -d \
   automatically — GeoCores, Guardians and Collectors. Names you don't run are simply ignored.
 * The first line removes any Watchtower you already have: Docker won't start a second one called
   `watchtower`, and an older one likely watches only a single node.
-* Check what it covers — `Scanned` should equal your node count:
+* Check what it covers: `Scanned` should equal the number of **running** Timpi containers whose name is in the
+  list (compare with `sudo docker ps`). If it is lower, add the missing names to both commands:
   ```bash
   sudo docker run --rm -e DOCKER_API_VERSION=1.44 \
     -v /var/run/docker.sock:/var/run/docker.sock \
@@ -379,9 +389,9 @@ Scheduling first run: 2026-07-16 23:06:45 +0000 UTC
 
 <a id="s8-manual-update"></a>
 
-# 🟩 8. Manual Update (Fallback)
+# 8. Manual Update (Fallback)
 
-> 💡 **Most operators never need this** — auto-updates ([§7](#s7-autoupdate)) handle it. These steps are only for
+> **Most operators never need this** — auto-updates ([§7](#s7-autoupdate)) handle it. These steps are only for
 > nodes **without** Watchtower, or if you want to force an update right now. Installed with the script? Simply run
 > the script again ([§6.1](#s6-1-auto)) — it does all of this for you.
 
@@ -393,12 +403,12 @@ sudo docker inspect geocore --format '{{range .Config.Env}}{{println .}}{{end}}'
 ```
 
 ```bash
-# 1) Stop & remove the current container (your GUID and data stay on disk in /var/timpi)
-sudo docker stop geocore 2>/dev/null
-sudo docker rm   geocore 2>/dev/null
-
-# 2) Pull the newest image
+# 1) Pull the newest image. If this fails, stop here: your current GeoCore keeps running.
 sudo docker pull timpiltd/timpi-geocore:latest
+
+# 2) Stop & remove the current container (your GUID and data stay on disk in /var/timpi)
+sudo docker stop geocore
+sudo docker rm geocore
 
 # 3) Re-run with YOUR settings from above (GUID, port in -p and COMPORT, location)
 sudo docker run -d \
@@ -420,7 +430,7 @@ sudo docker image prune -f
 
 <a id="s9-multiple"></a>
 
-# 🔵 9. Run Multiple GeoCores
+# 9. Run Multiple GeoCores
 
 Each node on the same machine needs its **own**: container **name**, **port**, **host volume path**, and **GUID**.
 Only change the **host** side of `-v` (left of the colon) — keep the container side `/var/timpi` exactly as-is.
@@ -445,14 +455,14 @@ sudo docker run -d --name geocore3 \
 
 Unique per node: `--name`, `-p` host port, host volume path, `COMPORT`, `GUID`.
 
-> 🔄 **One Watchtower covers all of them** — list every name (or omit names to watch all):
+> **One Watchtower covers all of them** — list every name (or omit names to watch all):
 > `... --cleanup geocore geocore2 geocore3`. See [§7.1](#s7-1-existing).
 
 ---
 
 <a id="s10-logs"></a>
 
-# 🔵 10. Monitor Logs
+# 10. Monitor Logs
 
 **One GeoCore:**
 
@@ -475,7 +485,7 @@ sudo tail -n 50 -f $(ls -t /var/timpi/GeoCore/logs/GeoCore-log*.txt | head -n 1)
 ls -l /var/timpi/GeoCore/logs        # list all
 ```
 
-> 📁 These paths use `/var/timpi` (the default volume). If a node uses a different host path
+> These paths use `/var/timpi` (the default volume). If a node uses a different host path
 > (e.g. `-v /var/timpi2:/var/timpi`), look under that path instead — e.g. `/var/timpi2/GeoCore/logs/`.
 > The `docker logs` commands above work by name/port regardless of the volume path.
 
@@ -488,14 +498,14 @@ alias geocorelog='sudo tail -f $(ls -t /var/timpi/GeoCore/logs/GeoCore-log*.txt 
 **DataCom logs:**
 
 ```bash
-sudo tail -f /var/timpi/Datacom-log*.txt
+sudo tail -f $(ls -t /var/timpi/Datacom-log*.txt | head -n 1)
 ```
 
 ---
 
 <a id="s11-expected"></a>
 
-# 🔵 11. Expected Logs & Outputs
+# 11. Expected Logs & Outputs
 
 **Healthy GeoCore startup** (key lines — they may not all appear together; numbers, regions and ports vary):
 
@@ -521,7 +531,7 @@ INFO: DataCom version 1.3.0 (auto-update check: server offers 1.2.0 - nothing to
 
 ![Log of a GeoCore 2.1.0 that started correctly](images/geocore-startup.png)
 
-> 💡 **Your version is the first number:** `GeoCore version 2.1.0`. The "server offers 1.2.0" part is an old built-in
+> **Your version is the first number:** `GeoCore version 2.1.0`. The "server offers 1.2.0" part is an old built-in
 > update check that Timpi no longer uses (updates come through Docker / Watchtower, [§7](#s7-autoupdate)) — it is
 > lower than your version, so "nothing to update" is exactly right.
 >
@@ -546,7 +556,7 @@ sudo docker logs geocore --since 1h 2>&1 | grep -E "Queued/uploaded|reported|For
 * `GeoCore version 2.1.0 (…)` and `DataCom version 1.3.0 (…)` come back regularly; `statistics timer tick 1…3`
   appears only right after start. Both are normal.
 
-> 📄 **DataCom** runs alongside GeoCore (`Starting TimpiDataCom...`) and delivers the pages. Its detailed logs are in
+> **DataCom** runs alongside GeoCore (`Starting TimpiDataCom...`) and delivers the pages. Its detailed logs are in
 > `/var/timpi/Datacom-log*.txt` — see [§10](#s10-logs).
 
 ---
@@ -611,13 +621,14 @@ Expected while that region is offline.
 
 **When to ask for help:** the container keeps restarting, there are no `Queued/uploaded … _tIndex_USCE` lines for
 hours, or the disk guard stays `Paused`/`Emergency` even after you freed disk space. Post the output of
-`sudo docker logs --tail 50 geocore` in the GeoCore channel ([§15](#s15-community)).
+`sudo docker logs --tail 50 geocore` in the troubleshooting channel ([§15](#s15-community)). If it keeps
+restarting, add the line from [§13 "It keeps restarting"](#s13-troubleshooting).
 
 ---
 
 <a id="s12-params"></a>
 
-# 🔵 12. Docker Parameter Reference
+# 12. Docker Parameter Reference
 
 | Parameter                   | Description                      |
 | --------------------------- | -------------------------------- |
@@ -639,7 +650,7 @@ hours, or the disk guard stays `Paused`/`Emergency` even after you freed disk sp
 
 <a id="s13-troubleshooting"></a>
 
-# 🔵 13. Troubleshooting
+# 13. Troubleshooting
 
 ### Restart a stopped GeoCore
 
@@ -683,7 +694,7 @@ df -h /var/lib/docker
 sudo docker logs geocore 2>&1 | grep "disk guard" | tail -5
 ```
 
-> 💡 GeoCore keeps waiting pages inside its container, so the disk that counts is the one that holds Docker
+> GeoCore keeps waiting pages inside its container, so the disk that counts is the one that holds Docker
 > (`/var/lib/docker`), not `/var/timpi`. On most machines both are the same disk.
 
 See [§11.1](#s11-1-disk). Free up space on the machine; GeoCore goes back to `Running` by itself.
@@ -702,7 +713,7 @@ sudo docker rm geocore       # remove the container; its data in /var/timpi stay
 
 Running other Timpi nodes on the machine? Leave the `watchtower` container — it updates them too.
 
-### 🧹 Clean Slate / full reset (only when needed)
+### Clean Slate / full reset (only when needed)
 
 Use this **only** to clean up broken or duplicate setups (e.g. leftover randomly-named containers like
 `epic_satoshi`). It removes **every** GeoCore container and image on the machine, so afterwards you reinstall
@@ -719,7 +730,7 @@ sudo docker rmi -f $(sudo docker images "timpiltd/timpi-geocore" -q) 2>/dev/null
 sudo docker image prune -f
 ```
 
-> ℹ️ Your node data in `/var/timpi` is not removed, and you don't need to. Your GUID stays the same — reinstall
+> Your node data in `/var/timpi` is not removed, and you don't need to. Your GUID stays the same — reinstall
 > with the GUID shown on [My Nodes](https://timpi.se/my-nodes.html).
 
 After a reset, reinstall via [§6](#s6-install).
@@ -728,7 +739,7 @@ After a reset, reinstall via [§6](#s6-install).
 
 <a id="s14-check"></a>
 
-# 🔵 14. Check Your Node
+# 14. Check Your Node
 
 * **[My Nodes](https://timpi.se/my-nodes.html)** — sign in with Keplr to see every node in your wallet: night-by-night
   uptime for this month, version, region and GUID. Click a node and **Check now** to test it right away.
@@ -739,8 +750,8 @@ After a reset, reinstall via [§6](#s6-install).
 
 <a id="s15-community"></a>
 
-# 🔵 15. Community & Support
+# 15. Community & Support
 
-* **Discord GeoCore channel:** <https://discord.com/channels/946982023245992006>
+* **Help with your node (Discord):** [#nodes-troubleshooting](https://discord.com/channels/946982023245992006/1286644898266873917)
 * **Support tickets:** <https://discord.com/channels/946982023245992006/1179427377844068493>
 * **Your nodes and GUIDs:** <https://timpi.se/my-nodes.html>

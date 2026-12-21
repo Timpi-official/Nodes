@@ -12,7 +12,7 @@ Lightweight. Fast. Privacy-focused.
 1. [What Is a GeoCore Node?](#s1-intro)
 2. [System Requirements](#s2-requirements)
 3. [Support Notice](#s3-support)
-4. [Register Your GUID](#s4-guid)
+4. [Get Your GUID (My Nodes)](#s4-guid)
 5. [Install Docker](#s5-docker)
 6. [Install GeoCore](#s6-install)
    * [6.1 Automatic Install (Recommended)](#s6-1-auto)
@@ -29,7 +29,7 @@ Lightweight. Fast. Privacy-focused.
     * [11.2 Normal warnings you can ignore](#s11-2-normal)
 12. [Docker Parameter Reference](#s12-params)
 13. [Troubleshooting (incl. Clean Slate / Reset)](#s13-troubleshooting)
-14. [Upcoming Feature](#s14-upcoming)
+14. [Check Your Node](#s14-check)
 15. [Community & Support](#s15-community)
 
 ---
@@ -90,17 +90,36 @@ Not supported (community-only):
 
 <a id="s4-guid"></a>
 
-# 4. Register Your GUID
+# 4. Get Your GUID (My Nodes)
 
-You need a **GUID** (your node's identity) before installing. Get it here:
+You need a **GUID** (your node's identity) before installing. You get it on **[My Nodes](https://timpi.se/my-nodes.html)**:
 
-👉 <https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md>
+1. Open **<https://timpi.se/my-nodes.html>** and click **Connect Keplr**. Use the wallet that holds your GeoCore NFT.
+   Keplr asks you to sign a short sign-in message. It is not a transaction: it costs nothing and can't move your
+   NTMPI or NFTs.
 
-Example of a generated GUID:
+   ![My Nodes sign-in](../Registration/images/my-nodes-sign-in.png)
+
+2. **New NFT without a GUID?** It shows **No GUID**. Click the node, then **Create GUID**.
+
+   ![An NFT without a GUID and the Create GUID button](../Registration/images/my-nodes-create-guid.png)
+
+   The new GUID appears at the top of the page:
+
+   ![GUID created](../Registration/images/my-nodes-guid-created.png)
+
+3. **Already have a GUID?** Click the node and use **Copy GUID**.
+
+   ![A GeoCore with its GUID and the Copy GUID button](../Registration/images/my-nodes-guid.png)
+
+A GUID looks like this (yours is different):
 
 ```text
-2f7256b8-c275-429b-8088-01519cced582
+1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
 ```
+
+> 🔒 My Nodes shows only the nodes in the wallet you signed in with. Each NFT has exactly one GUID: if you
+> reinstall a node, use the GUID it already has instead of creating a new one.
 
 ---
 
@@ -446,6 +465,7 @@ INFO: GeoCore Node information received from TAP. NA - USEC
 INFO: disk guard Unknown -> Running: spool 0 MB, free 12172 MB (pause at spool 750 MB / free 1200 MB, resume below 400 MB; crawl intake running)
       Now listening on: http://[::]:4013
       Application started. Press Ctrl+C to shut down.
+INFO: DataCom version 1.3.0 (auto-update check: server offers 1.2.0 - nothing to update)
 ```
 
 ![Log of a GeoCore 2.1.0 that started correctly](images/geocore-startup.png)
@@ -460,16 +480,19 @@ INFO: disk guard Unknown -> Running: spool 0 MB, free 12172 MB (pause at spool 7
 
 **Working normally** — once collectors are connected (every few minutes, numbers vary):
 
-```text
-INFO: collector neutaro1abc... reported 0 new and 3 finished domains (+12 similar in the last 60 s)
-Queued/uploaded 141 pages to _tIndex_USCE1 via DataGate in 0s
-Queued/uploaded 83 pages to _tIndex_USCE2 via DataGate in 0s
-INFO: statistics timer tick 12 (domain cache: 0)
+```bash
+sudo docker logs geocore --since 1h 2>&1 | grep -E "Queued/uploaded|reported|Forwarded" | tail -12
 ```
+
+![Log lines of a GeoCore 2.1.0 that is working normally](images/geocore-working.png)
 
 * `Queued/uploaded … via DataGate` = crawled pages delivered to Timpi's index. This is the line that shows your
   node is doing useful work.
-* `(+N similar in the last 60 s)` = repeated messages are summarised once a minute instead of printed one by one.
+* `collector neutaro1… reported 0 new and 1 finished domains` = a collector that uses your GeoCore told it which
+  domains it finished. `(+N similar in the last 60 s)` = repeated messages are summarised once a minute instead of
+  printed one by one.
+* `Forwarded N domains to operator` = your GeoCore passed those reports on to Timpi's crawl queue.
+* `statistics timer tick N` and `GeoCore version 2.1.0 (…)` / `DataCom version 1.3.0 (…)` come back regularly. Normal.
 
 > 📄 **DataCom** runs alongside GeoCore (`Starting TimpiDataCom...`) and delivers the pages. Its detailed logs are in
 > `/var/timpi/Datacom-log*.txt` — see [§10](#s10-logs).
@@ -508,13 +531,23 @@ The same lines from a test machine whose disk was filled on purpose — it recov
 
 ## 11.2 Normal warnings you can ignore
 
+![Warnings for regions that are switched off](images/geocore-normal-warnings.png)
+
 ```text
-WARNING: giving up on _tIndex_EU1 for now (The operation was canceled.; 95 pages stay buffered); next try 15:50:55 UTC; other collections go on
+WARNING: giving up on _tIndex_EU1 for now (The operation was canceled.; 95 pages stay buffered); next try 15:50:55 UTC (down > 30 min: treated as dead, not holding reads); other collections go on
 ```
 
 One of Timpi's storage servers for that region is unreachable (some regions are switched off on purpose from time
-to time). Your node retries by itself — at most every 15 minutes — and keeps delivering every other region. Not a
-problem with your node, and it does not affect your rewards.
+to time). Your node retries by itself and keeps delivering every other region. Not a problem with your node, and
+it does not affect your rewards.
+
+```text
+ERROR: SendToDataGateAsync to _tIndex_SA2: The operation was canceled.
+Error: sending 2 pages to _tIndex_SA2 failed (attempt 1/3)
+```
+
+A delivery took too long and is tried again (up to 3 times, then the line above). A few of these, also for
+`_tIndex_USCE`, are normal. Only worry if there are no `Queued/uploaded … _tIndex_USCE` lines at all for hours.
 
 ```text
 WARNING: _tIndex_SA1 unreachable - dropped 154 pages over its 16 MB buffer cap or refused for over 60 min (1231 so far); their source files are released
@@ -616,11 +649,14 @@ After a reset, reinstall via [§6](#s6-install).
 
 ---
 
-<a id="s14-upcoming"></a>
+<a id="s14-check"></a>
 
-# 🔵 14. Upcoming Feature
+# 🔵 14. Check Your Node
 
-**GeoCore Online Checker Tool** — will show uptime, version, routing status, region, and TAP connectivity.
+* **[My Nodes](https://timpi.se/my-nodes.html)** — sign in with Keplr to see every node in your wallet: night-by-night
+  uptime for this month, version, region and GUID. Click a node and **Check now** to test it right away.
+* **Discord** — `/geocore` with your GUID and port checks your GeoCore from outside: status, version, inbound port
+  and DNS. See [NodeCheckers](../NodeCheckers/NodeCheckers.md#geocore).
 
 ---
 
@@ -630,4 +666,4 @@ After a reset, reinstall via [§6](#s6-install).
 
 * **Discord GeoCore channel:** <https://discord.com/channels/946982023245992006>
 * **Support tickets:** <https://discord.com/channels/946982023245992006/1179427377844068493>
-* **Registration page:** <https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md>
+* **Your nodes and GUIDs:** <https://timpi.se/my-nodes.html>

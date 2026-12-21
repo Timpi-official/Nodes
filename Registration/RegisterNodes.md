@@ -1,53 +1,60 @@
-# 🧠 Timpi Node Registration Guide  
-_Applies to all nodes **except** Collector Hero, Collector Champion_
+# 🧠 Timpi Node Registration Guide
 
-Use this guide to register your **Timpi Node Access NFT** and receive a unique `GUID`, which is required to run your node.
+Every node needs a **GUID**: the identity that connects the installed node to your **Node Access NFT**
+(Collector, GeoCore, Guardian or Synaptron). You create it once per NFT and enter it when you install the node.
+
+You find and create GUIDs on **[My Nodes](https://timpi.se/my-nodes.html)**.
 
 ---
 
 ## 🪪 Prerequisites
 
-- ✅ [Keplr Wallet](https://www.keplr.app/) installed and unlocked  
-- ✅ At least one **Timpi Node Access NFT** in your wallet  
-  _(e.g. Synaptron, Guardian, Collector, Geocore_
+- ✅ [Keplr Wallet](https://www.keplr.app/) (browser extension, or the Keplr app on your phone)
+- ✅ The wallet that holds your **Timpi Node Access NFT(s)**
 
 ---
 
-## ✅ Registration Steps
+## ✅ Steps
 
-1. 🌐 Visit the [Timpi Node Management Portal V2](https://timpi.com/node/v2/management)  
-2. 🔐 Click **`Connect Keplr Wallet`**
+1. 🌐 Open **<https://timpi.se/my-nodes.html>** and click **Connect Keplr**.
+   Keplr asks you to sign a short sign-in message. It is not a transaction: it costs nothing and can't move your
+   NTMPI or NFTs.
 
-![Skärmavbild 2025-06-12 kl  17 36 01](https://github.com/user-attachments/assets/24764e28-ec35-49f2-9574-77316c9515b0)
+   ![My Nodes sign-in](images/my-nodes-sign-in.png)
 
-4. 🧩 Select the **Node Access NFT** you want to register (e.g. `Synaptron Hero Node Access`)
+2. 🧩 All NFTs in the wallet are listed by type. An NFT that has no GUID yet shows **No GUID**.
+   Click it, then click **Create GUID**.
 
-![Skärmavbild 2025-06-12 kl  17 36 25](https://github.com/user-attachments/assets/4ff73baa-7ab0-4ca9-b6ce-442bba6e97c6)
+   ![An NFT without a GUID and the Create GUID button](images/my-nodes-create-guid.png)
 
-6. 🆔 Click the **`Register Node`** button  
-   - This will generate your unique **GUID** linked to the NFT
+3. 🆔 The new GUID appears at the top of the page and in the node's details:
 
-It will look similiar to this:
-    
-  > 101d7p35-ac5o-4b39-b34a-1c7d612452af 
+   ![GUID created](images/my-nodes-guid-created.png)
 
-8. 🔁 Repeat steps **1–4** for each NFT you own  
-   - 🔄 **Refresh the page between each registration**
+   A GUID looks like this (yours is different):
+
+   ```text
+   1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+   ```
+
+4. 📋 To copy a GUID later, click the node and use **Copy GUID**. **Check now** tests the node right away.
+
+   ![A node with its GUID and the Copy GUID button](images/my-nodes-guid.png)
 
 ---
 
 ## ⚠️ Important Notes
 
-- 🔐 Save your **GUID(s)** — you’ll need them when launching your node(s).
-- 🧠 Each NFT only needs to be registered **once** — don’t duplicate the process.
+- 🧠 Each NFT has exactly **one** GUID. When you reinstall or move a node, use the GUID it already has; don't create
+  a new one.
+- 👀 My Nodes only shows the nodes in the wallet you signed in with. Sold an NFT? It no longer shows up for you.
+- 🔄 Just bought an NFT and it isn't listed yet? Wait a few minutes and reload the page.
 
 ---
 
-## 🧩 Example NFT Types That Require Registration
+## 📘 Next: install your node
 
-- Collector Node Access
-- Synaptron Node Access  
-- Guardian Node Access  
-- Geocore Node Access
-
----
+- [Collector](../Collector)
+- [GeoCore](../Geocore)
+- [Guardian](../Guardian)
+- [Synaptron](../Synaptron)

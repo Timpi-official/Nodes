@@ -8,7 +8,7 @@ read -p "GeoCore Port: " GEOCORE_PORT
 GEOCORE_PORT=${GEOCORE_PORT:-4013}
 
 # 🆔 Prompt for GUID
-echo -e "\n🆔 Enter your GUID (Found in your Timpi dashboard)"
+echo -e "\n🆔 Enter your GUID (find or create it at https://timpi.se/my-nodes.html)"
 read -p "GUID: " GUID
 
 # 📍 Prompt for location (Country/City)

@@ -166,6 +166,9 @@ The window has two pages, **Overview** and **Settings**. **Start** and **Stop** 
 
 * **Status** — **Running**, **Stopped**, **Starting**, **Stopping** or **Not collecting**.
   **Not collecting** means that the service is on but the Collector can't work right now, for example because the GUID is wrong or the Timpi network can't be reached. It keeps trying on its own; the live log says why.
+
+  ![Overview page with the status Not collecting](images/windows-not-collecting.png)
+
 * **Pages crawled** — your total. **Reset counter** starts the visible number from zero; the total is always kept.
 * **Speed** — pages per minute.
 * **Workers** — how many are running. It is reported every 5 minutes, so it is empty right after a start.
@@ -348,7 +351,7 @@ The window requires administrator rights. Approve the UAC prompt when it appears
 Open the newest `collector.err<date>.log` in `C:\Program Files\Timpi\Collector\logs`. A line like `[host] FATAL: installation is corrupt — TimpiCollector.exe is missing` means the install is incomplete — re-run the installer to repair it. Also make sure a GUID is entered under **Settings**; without one the Collector cannot start. If the log says `the GUID is not in a valid format`, see below.
 
 **The status says `Not collecting`, and the log says `The coordinator does not know this node` or `check the GUID`.**
-The GUID is mistyped, or the node is not registered yet. (The "Timpi node management page" in these messages means [My Timpi nodes](#-8-see-your-nodes-and-find-your-guid).) The Collector keeps trying on its own, so a line that goes away again needs no action. If it stays: compare the GUID under **Settings** with the one on that page, correct it, click **Save**, then **Stop** and **Start**.
+The GUID is mistyped, or the node is not registered yet. The Collector keeps trying on its own, so a line that goes away again needs no action. If it stays: compare the GUID under **Settings** with the one on [My Timpi nodes](#-8-see-your-nodes-and-find-your-guid), correct it, click **Save**, then **Stop** and **Start**.
 
 ![A line in the live log when the GUID is not registered](images/windows-log-error.png)
 

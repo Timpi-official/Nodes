@@ -36,7 +36,7 @@ Running one on FluxCloud lets you contribute to the Timpi network without needin
 
 ## Requirements
 
-✅ A Timpi wallet address with a valid **Collector NFT**  [https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+✅ A Timpi wallet address with a valid **Collector NFT** — see your nodes and their GUIDs at [https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)
 
 ✅ A FluxCloud account — [https://cloud.runonflux.com](https://cloud.runonflux.com)
 
@@ -80,7 +80,7 @@ Running one on FluxCloud lets you contribute to the Timpi network without needin
 
 ## Step 3 – Add Your GUID
 
-Paste your **Collector GUID** from the Timpi Dashboard.
+Paste your **Collector GUID** from [My Timpi nodes](https://timpi.se/my-nodes.html).
 
 Example GUID:
 
@@ -207,9 +207,13 @@ Check:
 
 <img width="1205" height="590" alt="Specs 2" src="https://github.com/user-attachments/assets/dcadaab5-8705-490c-ab38-f286d5d2e0e1" />
 
-To configure or monitor your Collector:
+To see your nodes and their GUIDs:
 
-👉 [https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+👉 [https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)
+
+To check that your Collector is online:
+
+👉 [https://timpi.se/node-monitor.html](https://timpi.se/node-monitor.html)
 
 ---
 

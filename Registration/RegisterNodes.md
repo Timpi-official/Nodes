@@ -47,6 +47,11 @@ You find and create GUIDs on **[My Nodes](https://timpi.se/my-nodes.html)**.
 
 - 🧠 Each NFT has exactly **one** GUID. When you reinstall or move a node, use the GUID it already has; don't create
   a new one.
+- 🛒 **Bought an NFT?** It keeps its GUID. Click it on My Nodes and use **Copy GUID**; don't create a new one.
+- 🏷️ An NFT that is **listed for sale** on the marketplace can't get a GUID. Create it after the sale, or cancel the
+  listing first.
+- 📱 **Brand-new wallet?** A wallet that has never made a transaction can't sign in from the Keplr phone app yet.
+  Use the Keplr browser extension on a computer, or make any small transaction first.
 - 👀 My Nodes only shows the nodes in the wallet you signed in with. Sold an NFT? It no longer shows up for you.
 - 🔄 Just bought an NFT and it isn't listed yet? Wait a few minutes and reload the page.
 

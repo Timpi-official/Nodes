@@ -120,6 +120,8 @@ A GUID looks like this (yours is different):
 
 > 🔒 My Nodes shows only the nodes in the wallet you signed in with. Each NFT has exactly one GUID: if you
 > reinstall a node, use the GUID it already has instead of creating a new one.
+> Bought the NFT? It keeps its GUID, so copy that one. Listed for sale, or a brand-new wallet on a phone? See the
+> notes in the [registration guide](../Registration/RegisterNodes.md#-important-notes).
 
 ---
 

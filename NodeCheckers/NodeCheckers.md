@@ -163,8 +163,12 @@ so if that one is closed you earn nothing even though the port you opened works 
 setting, or open the registered port.
 
 **"Missing required Timpi DNS"**
-Your container isn't using Timpi's resolvers. Recreate it with:
-`--dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1`
+Your container isn't using Timpi's resolvers.
+* **GeoCore 2.1.0 or newer:** the node sets them by itself at startup. Restart the container
+  (`sudo docker restart geocore`) and check the first log line: `sudo docker logs geocore 2>&1 | grep "^DNS:"`.
+  If it still shows missing, make sure your container runs `timpiltd/timpi-geocore:latest` (see the GeoCore guide).
+* **Guardian, or an older GeoCore:** recreate the container with
+  `--dns=100.42.180.29 --dns=100.42.180.99 --dns=1.1.1.1`
 
 **Hardware "couldn't be read"**
 That section is read from your node directly, which needs your inbound port open. The **Status** section

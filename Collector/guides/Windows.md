@@ -113,6 +113,8 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 5. Optionally tick **Create a desktop shortcut**.
 
+   *Updating while the Collector window is open? Setup says that `TimpiCollector.UI` is using files that need to be updated. Keep **Automatically close the applications** selected and click **Next**; no restart is needed. Your GUID, limits and page counter are kept, also when you update from 2.0.1.*
+
 6. Click **Install** and wait — it usually finishes in well under a minute.
 
 7. Leave **Launch Timpi Collector** checked on the final page and click **Finish**. The service starts and the Collector window opens.

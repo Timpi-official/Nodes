@@ -606,10 +606,10 @@ sudo docker exec -w /opt/timpi timpi-collector ./TimpiCollector limits 0 0
 
 ### What the Collector reports to Timpi
 
-When it checks in with its coordinator, about every 2 minutes, the Collector sends a few figures that help us find
-problems: its version and build, the platform (Docker or Windows), running workers, pages crawled, delivered and
-dropped, the size of the upload queue, and the address of a busy GeoCore. It does not send the domains it crawls or
-any text from your log.
+Its job is to send crawled pages, and which domains are finished, to a GeoCore. In addition, when it checks in with
+its coordinator about every 2 minutes, it sends a few figures that help us find problems: its version and build, the
+platform (Docker or Windows), running workers, pages crawled, delivered and dropped, the size of the upload queue, and
+the address of a busy GeoCore. These figures contain no domains and no text from your log.
 
 ---
 

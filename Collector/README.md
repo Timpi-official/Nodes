@@ -38,7 +38,7 @@ Watchtower covers every Timpi node on the machine. See
 ## Other install paths
 
 * **[Native Linux (systemd)](https://github.com/Timpi-official/Nodes/blob/main/Collector/legacy/LinuxNative-retired.md)** — ⚠️ retired, no longer updated. Migrate to Docker.
-* **[Windows](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/Windows.md)** — native build, installs as a Windows service. The Collector window tells you when a new version is ready to install.
+* **[Windows](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/Windows.md)** — native build, installs as a Windows service. From 2.1.1 it installs new versions by itself, only when they are signed with Timpi's key.
 * **[Flux](https://github.com/Timpi-official/Nodes/blob/main/FluxDeployment/CollectorFluxDeployment.md)** — deploy on FluxCloud/FluxEdge.
 
 ---

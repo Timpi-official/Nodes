@@ -380,7 +380,7 @@ If you cancel the installer halfway, the version you had is started again.
 <a id="step-11-reports"></a>
 ### 11. What the Collector Reports
 
-Besides your GUID and version, the Collector sends the Timpi network a few numbers about its own health: the platform (`windows`), the build, how many workers run, how many pages were crawled and delivered, the size of the upload queue, and whether a GeoCore was busy. It does not send which domains it crawled, and no log text.
+The Collector's job is to send crawled pages, and which domains are finished, to a GeoCore. In addition it sends the Timpi network a few figures about its own health: version and build, the platform (`windows`), running workers, pages crawled, delivered and dropped, the size of the upload queue, and the address of a busy GeoCore. These figures contain no domains and no text from your log.
 
 ---
 

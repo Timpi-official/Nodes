@@ -1,8 +1,8 @@
-# 🔄 Timpi Collector — Docker
+# Timpi Collector — Docker
 
-**This is the supported way to run a Collector.** It's the only Collector build that receives updates.
+**This is the recommended way to run a Collector on Linux.**
 
-👉 **[Linux Docker Collector Guide](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/LinuxDocker.md)**
+**[Linux Docker Collector Guide](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/LinuxDocker.md)**
 
 ---
 
@@ -15,7 +15,7 @@ which keeps them secure — and they need **no inbound port**, so there's nothin
 ## What you need
 
 * A machine with Docker (Ubuntu is what the guide covers)
-* Your **GUID** from [timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+* Your **GUID** from [My Timpi nodes](https://timpi.se/my-nodes.html)
 
 That's it. No GPU, no static IP, no open ports.
 
@@ -25,10 +25,14 @@ The Collector does **not** update itself. Run **Watchtower** once and it stays c
 Watchtower covers every Timpi node on the machine. See
 [§8 of the guide](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/LinuxDocker.md#autoupdate).
 
+Running a Collector from before 2.1.1? Recreate it **once** with the new start command, and your limits and page
+counter survive every later update. See
+[Coming from an older version](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/LinuxDocker.md#migrate).
+
 ## Checking it works
 
 * **In Discord:** `/collector <your-guid>` — see [Node Checkers](https://github.com/Timpi-official/Nodes/blob/main/NodeCheckers/NodeCheckers.md)
-* **On the web:** [Node Monitor](https://timpi.se/node-monitor.html) on the Timpi Explorer
+* **On the web:** [My Timpi nodes](https://timpi.se/my-nodes.html)
 * **On the machine** — the check that actually matters, is it crawling:
   ```bash
   sudo docker logs timpi-collector --since 20m | grep "Last 5 min" | tail -3
@@ -44,11 +48,11 @@ who want to limit Timpi can add a `User-agent: Timpibot` group.
 
 ## Other install paths
 
-* **[Native Linux (systemd)](https://github.com/Timpi-official/Nodes/blob/main/Collector/legacy/LinuxNative-retired.md)** — ⚠️ retired, no longer updated. Migrate to Docker.
+* **[Native Linux (systemd)](https://github.com/Timpi-official/Nodes/blob/main/Collector/legacy/LinuxNative-retired.md)** — retired, no longer updated. Migrate to Docker.
 * **[Windows](https://github.com/Timpi-official/Nodes/blob/main/Collector/guides/Windows.md)** — native v2 build, installs as a Windows service. No auto-updater: re-run the installer to update.
 * **[Flux](https://github.com/Timpi-official/Nodes/blob/main/FluxDeployment/CollectorFluxDeployment.md)** — deploy on FluxCloud/FluxEdge.
 
 ---
 
-**Built with ❤️ by the Timpi community**
-Powering a free, decentralized internet 🌍
+**Built by the Timpi community**
+Powering a free, decentralized internet

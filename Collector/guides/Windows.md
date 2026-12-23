@@ -53,7 +53,9 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 **Installer type:** Native `.exe` (Windows Program) — installs a Windows service, no Docker required
 
-**Requirements:** Windows 10 / 11 (64-bit) · 2 CPU cores · 2 GB RAM · local administrator rights · outbound internet access: HTTP/HTTPS to the open web, and the Timpi network's own ports (such as 4014 and 4113)
+**Requirements:** Windows 11 (recommended) or Windows 10 (64-bit) · 2 CPU cores · 2 GB RAM · local administrator rights · outbound internet access: HTTP/HTTPS to the open web, and the Timpi network's own ports (such as 4014 and 4113)
+
+> **Windows 11 is recommended.** Microsoft no longer gives Windows 10 security updates, so an up-to-date Windows 11 is the safer place to run a node. The Collector still runs on Windows 10.
 
 **Download:** [timpiwindowscollector-latest.zip](https://github.com/Timpi-official/Nodes/releases/download/collector-windows-channel/timpiwindowscollector-latest.zip) — always the newest Windows Collector
 <!-- Draft note: this link and the release page below work only once the release with the tag
@@ -375,6 +377,8 @@ Older versions cannot update themselves to 2.1.1, so this is needed once. After 
 
 If you cancel the installer halfway, the version you had is started again.
 
+**If the window says `Not collecting` after an update, run the Timpi Collector setup again.** This usually means an antivirus stopped the new version. Allow it first, see [Antivirus](#troubleshooting-antivirus).
+
 ---
 
 <a id="step-11-reports"></a>
@@ -387,8 +391,23 @@ The Collector's job is to send crawled pages, and which domains are finished, to
 <a id="troubleshooting"></a>
 ## Troubleshooting
 
-**Antivirus / Windows Defender flags the installer or `TimpiCollector.exe`.**
-The executables are single-file, self-contained .NET binaries and are currently **unsigned**, which some antivirus engines (including Defender's `idp.helu.*` heuristic) flag as a false positive. If you trust this download, allow the file, or add an exclusion for the install folder `C:\Program Files\Timpi\Collector`. Code-signing is planned to remove this friction.
+<a id="troubleshooting-antivirus"></a>
+**Antivirus (Avast, AVG, Windows Defender) blocks the installer or `TimpiCollector.exe`.**
+The executables are single-file, self-contained .NET binaries and are currently **unsigned**, which some antivirus engines flag as a false positive. Avast and AVG are the most common: they can block the setup itself, or quarantine `TimpiCollector.exe` after it is installed. Defender sometimes flags it with its `idp.helu.*` heuristic. Code-signing is planned to remove this friction.
+
+<!-- Draft note: the test start, the message below and the "not tried again" line are 2.1.3 behaviour.
+     Publish this part together with 2.1.3, not with 2.1.1. -->
+The setup tries the new version **before** it stops the one you have. If the antivirus blocks it, the setup stops with a message like this, and your Collector keeps running unchanged:
+
+![The setup stops because an antivirus blocked the new version](images/windows-blocked-preparing.png)
+
+To fix it:
+
+1. Open your antivirus and look in its quarantine or blocked list (in Avast and AVG: **Menu → Quarantine**).
+2. If you trust this download, restore and allow the file, or add an exception for the install folder `C:\Program Files\Timpi\Collector`.
+3. Run the Timpi Collector setup again.
+
+If an automatic update was blocked, the Collector window says so, and the same version is not tried again by itself. Allow it in the antivirus, then click **Install & restart**. If the window says `Not collecting` after an update, run the Timpi Collector setup again.
 
 **The Collector window won't open / closes immediately.**
 The window requires administrator rights. Approve the UAC prompt when it appears. If you launched it without elevation and nothing happened, right-click the shortcut → **Run as administrator**.

@@ -64,10 +64,12 @@ Everything runs **inside** the container — no external scripts or manual work 
 
 ## 2️⃣ Get Your GUID
 
-Visit **[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)**
+Open **[My Nodes](https://timpi.se/my-nodes.html)** and sign in with the wallet that holds your Collector NFT.
 
-Here you can register and copy your **Collector GUID**, manage workers & threads, and verify that your node is online.
-💡 Recommended start: 1 Worker & 5 Threads.
+Click your Collector and use **Copy GUID**, or **Create GUID** if it has none yet. **Check now** tests whether your node is online.
+Step by step with pictures: [Timpi Node Registration Guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md).
+
+The network sets the number of workers. To limit your own machine, see [§14](#cli).
 
 ---
 
@@ -77,10 +79,10 @@ Here you can register and copy your **Collector GUID**, manage workers & threads
 
 | Feature              | Description                                                                 |
 | :------------------- | :------------------------------------------------------                     |
-| 🧩 Headless          | Managed entirely from the Timpi Dashboard                                   |
+| 🧩 Headless          | Runs in the background, no window needed                                    |
 | 🔄 Auto-Updating     | Via **Watchtower** ([§8](#autoupdate)) — the Collector does not self-update |
 | ⚙️ Self-Healing      | Restarts automatically after updates                                        |
-| 🧠 Dashboard Managed | All settings handled in the dashboard                                       |
+| 🧠 Network Managed   | The network sets the number of workers; you can set a limit ([§14](#cli))   |
 | 🪶 Persistent Logs     | `/opt/timpi/TimpiCollectorLogsxxxx-xx-xx.log` keeps update history        |
 
 ---
@@ -132,7 +134,7 @@ sudo systemctl status docker
 
 ![Important](https://img.shields.io/badge/IMPORTANT-Replace%20YOUR--GUID--HERE-red?style=for-the-badge)
 
-> ⚠️ **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from your Timpi dashboard https://timpi.com/node/v2/management before running the command below.**
+> ⚠️ **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from [My Nodes](https://timpi.se/my-nodes.html) before running the command below.**
 
 Before starting, we **remove any old container AND the old cached image**, so Docker **must** pull the newest version:
 
@@ -555,7 +557,7 @@ Your **Timpi Collector v2 (Docker Edition)** now runs:
 * 📡 Always active with `--restart unless-stopped`
 * 🔄 Self-updating every 6 hours
 * 🧾 Logging update history to `/opt/timpi/TimpiCollectorLogsxxxx-xx-xx.log`
-* 🧠 Managed via [Timpi Dashboard](https://timpi.se/my-nodes.html)
+* 🧠 Your nodes and GUIDs: [My Nodes](https://timpi.se/my-nodes.html)
 * 🧩 Scalable for multiple NFTs — run one container per GUID
 
 ---

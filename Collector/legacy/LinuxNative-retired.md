@@ -122,7 +122,7 @@ Everything runs automatically in the background via **systemd services + timer**
 
 👉 Visit **[https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)** and connect the wallet that holds your NFT. Here you can create and copy your **Collector GUID**.
 
-To see if your Collector is **online**, use the [Node Monitor](https://timpi.se/node-monitor.html).
+To see if your Collector is **online**, click it there and use **Check now**.
 
 💡 Recommended start: **1 Worker & 5 Threads** for stable performance.
 
@@ -132,13 +132,13 @@ To see if your Collector is **online**, use the [Node Monitor](https://timpi.se/
 
 ## 2️⃣ About Collector v2
 
-Collector v2 for Linux is **headless**, **auto-updating**, and fully **dashboard-managed**.
+Collector v2 for Linux is **headless**, **auto-updating**, and managed by the network.
 
 ✅ Highlights:
 
 * 🚫 No UI or tray icon
 * 🔄 Automatic updates via `CollectorAutoUpdater` + systemd timer
-* ⚙️ Managed from the Timpi Dashboard
+* ⚙️ Workers set by the network
 * 🧠 Built for stable 24/7 operation
 
 ---
@@ -461,7 +461,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart collector-updater.timer
 ```
 
-**Collector offline in dashboard** → Verify GUID and logs:
+**Collector offline on My Nodes** → Verify GUID and logs:
 
 ```bash
 sudo journalctl -u collector -n 50

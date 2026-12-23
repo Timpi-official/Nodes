@@ -80,7 +80,7 @@ Running one on FluxCloud lets you contribute to the Timpi network without needin
 
 ## Step 3 – Add Your GUID
 
-Paste your **Collector GUID** from [My Timpi nodes](https://timpi.se/my-nodes.html).
+Paste your **Collector GUID** from [My Nodes](https://timpi.se/my-nodes.html).
 
 Example GUID:
 
@@ -213,7 +213,7 @@ To see your nodes and their GUIDs:
 
 To check that your Collector is online:
 
-👉 [https://timpi.se/node-monitor.html](https://timpi.se/node-monitor.html)
+👉 Click it on My Nodes and use **Check now**
 
 ---
 

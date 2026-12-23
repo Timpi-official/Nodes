@@ -3,9 +3,8 @@
 Check any Timpi node straight from Discord — **no login, no SSH, nothing to install**. Type a slash command,
 paste your GUID, and the bot answers in seconds. Only you see the reply.
 
-> 🌐 **Prefer a web page?** [**Node Monitor**](https://timpi.se/node-monitor.html) on the Timpi Explorer runs
-> the same checks and shows them on one page instead of in a chat reply. Same data, same verdicts — pick
-> whichever you like.
+> 🌐 **Prefer a web page?** Sign in to [**My Nodes**](https://timpi.se/my-nodes.html) with the wallet that holds
+> your NFTs. It lists all your nodes; click one and use **Check now** to test it.
 
 The checkers answer the question that actually matters: **is my node earning, and if not, what do I fix?**
 
@@ -43,8 +42,8 @@ Type the command in Discord and a small form opens. Fill it in, press submit.
 
 ## What you need
 
-**Your GUID** — find it in your dashboard at
-[timpi.com/node/v2/management](https://timpi.com/node/v2/management), or read it off the machine:
+**Your GUID** — find it on [My Nodes](https://timpi.se/my-nodes.html)
+(sign in with the wallet that holds the NFT), or read it off the machine:
 
 ```bash
 sudo docker inspect <container-name> --format '{{range .Config.Env}}{{println .}}{{end}}' | grep GUID
@@ -143,7 +142,7 @@ counts, and how you rank against others in your tier.
 | 🟡 **SHARED PORT — CHECK SETUP** | *(GeoCore)* Several GeoCores on this IP use the same port. At most one of them earns. |
 | 🟡 **CHECK CONNECTIVITY** | Answering calls, but the heartbeat is aging. Still earning — keep an eye on it. |
 | 🔴 **NOT EARNING** | Not seen by any coordinator, or offline. Check the GUID first, then the container. |
-| 🔴 **NOT FOUND** | The GUID isn't in the registry. Usually a typo — copy it from your dashboard. |
+| 🔴 **NOT FOUND** | The GUID isn't in the registry. Usually a typo — copy it from [My Nodes](https://timpi.se/my-nodes.html). |
 | ⚠️ **WRONG NODE TYPE** | This GUID is a different node type — use the matching checker. |
 | ❔ **COULDN'T VERIFY** | Timpi's cluster couldn't be reached. Temporary — try again in a minute. |
 

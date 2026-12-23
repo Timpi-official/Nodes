@@ -118,7 +118,7 @@ Now you connect this deployment to your GeoCore GUID.
 ### Required fields:
 
 * **Location** – auto-selected by Flux
-* **GeoCore GUID** – paste from [My Timpi nodes](https://timpi.se/my-nodes.html)
+* **GeoCore GUID** – paste from [My Nodes](https://timpi.se/my-nodes.html)
 
 Click **Next →**
 
@@ -226,7 +226,7 @@ You will see:
 > 💡 **Important:** IP addresses may change on redeploy.
 > Always use the **App** button to open the currently active instance.
 
-To see your nodes and their GUIDs, use My Timpi nodes:
+To see your nodes and their GUIDs, use My Nodes:
 [https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)
 
 ---
@@ -235,7 +235,7 @@ To see your nodes and their GUIDs, use My Timpi nodes:
 
 ### ❌ GUID Rejected
 
-* Make sure the pasted GUID is **exactly** your GeoCore GUID from [My Timpi nodes](https://timpi.se/my-nodes.html).
+* Make sure the pasted GUID is **exactly** your GeoCore GUID from [My Nodes](https://timpi.se/my-nodes.html).
 * Check for extra spaces or hidden characters.
 
 ---

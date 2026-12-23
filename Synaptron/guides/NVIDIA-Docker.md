@@ -48,7 +48,7 @@ The node makes only **outbound** connections. You do not need to open any inboun
 | **Docker** | Installed and running. |
 | **NVIDIA Container Toolkit** | **This is the one Docker-specific requirement** — it lets containers use the GPU. Install: [official guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). Step 1 below verifies it. |
 | **Disk** | about **15 GB** for the cu124 image once extracted (~5 GB compressed on the pull); about **20 GB** for cu128. Models are downloaded on demand into a volume and grow beyond that. |
-| **Your node GUID** | Required — the node refuses to start without it. Register your Timpi Node Access NFT at [timpi.com/node/v2/management](https://timpi.com/node/v2/management) ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)), then find its GUID at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) (connect the wallet that holds the NFT). |
+| **Your node GUID** | Required — the node refuses to start without it. Connect the wallet that holds your Timpi Node Access NFT at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) to see its GUID, or to create one ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)). |
 
 > **Your node GUID is not a plain UUID.** It may contain letters, numbers, dots, colons, underscores
 > and hyphens in any arrangement, for example `1a5737d8-example-node-a05f-ee3aba76548b`. Use exactly

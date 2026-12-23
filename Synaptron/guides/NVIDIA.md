@@ -27,7 +27,7 @@ Other cards: **[AMD](AMD.md)** (Linux only, through ROCm).
 | **Driver** | **Install it before you start.** RTX 20/30/40 (Turing/Ampere/Ada): **560.94 or newer** recommended; on Linux and Docker what the setup checks is a driver reporting **CUDA 12.0 or newer** (560.35 passes). RTX 50 / Blackwell: **570 or newer reporting CUDA 12.8**, on every platform. Studio Driver preferred over Game Ready. [NVIDIA's driver downloads](https://www.nvidia.com/en-us/drivers/), or `sudo ubuntu-drivers autoinstall` on Ubuntu. |
 | **Disk** | **100 GB free.** The runtime alone is ~8 GB (about 15–20 GB for a Docker image); models are downloaded on demand and grow well beyond that. |
 | **Time** | **10–20 minutes** on a typical connection, up to 45 on a slow one. Almost all of it is a multi-GB PyTorch/CUDA download. |
-| **Your node GUID** | Required — the node refuses to start without it. Register your Timpi Node Access NFT at [timpi.com/node/v2/management](https://timpi.com/node/v2/management) ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)), then find its GUID at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) (connect the wallet that holds the NFT). |
+| **Your node GUID** | Required — the node refuses to start without it. Connect the wallet that holds your Timpi Node Access NFT at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) to see its GUID, or to create one ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)). |
 
 Check the driver and the card before you choose anything:
 

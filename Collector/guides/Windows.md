@@ -49,7 +49,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 ---
 
-**Version:** `2.1.1` (native Windows build)
+**Version:** `2.1.3` (native Windows build)
 
 **Installer type:** Native `.exe` (Windows Program) — installs a Windows service, no Docker required
 
@@ -59,9 +59,9 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 **Download:** [timpiwindowscollector-latest.zip](https://github.com/Timpi-official/Nodes/releases/download/collector-windows-channel/timpiwindowscollector-latest.zip) — always the newest Windows Collector
 <!-- Draft note: this link and the release page below work only once the release with the tag
-     collector-windows-channel exists on Timpi-official/Nodes. It is created at the 2.1.1 release. -->
+     collector-windows-channel exists on Timpi-official/Nodes. It is created at the 2.1.3 release. -->
 
-> The download is a `.zip`. Inside is a single Windows installer, `TimpiCollectorSetup-2.1.1.exe`. The .NET runtime is bundled — you do **not** need to install .NET or anything else first.
+> The download is a `.zip`. Inside is a single Windows installer, `TimpiCollectorSetup-2.1.3.exe`. The .NET runtime is bundled — you do **not** need to install .NET or anything else first.
 
 ---
 
@@ -90,7 +90,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 * Inside the extracted folder you'll see the installer:
 
   ```
-  TimpiCollectorSetup-2.1.1.exe
+  TimpiCollectorSetup-2.1.3.exe
   ```
 
   The release notes also list this installer's own SHA256, if you want to check it too.
@@ -100,7 +100,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 <a id="step-2-run"></a>
 ### 2. Run the Installer
 
-1. **Double-click** the installer (e.g. `TimpiCollectorSetup-2.1.1.exe`).
+1. **Double-click** the installer (e.g. `TimpiCollectorSetup-2.1.3.exe`).
 
 2. Windows will show a **User Account Control (UAC)** prompt asking if you want to allow the app to make changes — click **Yes**. Administrator rights are required because the installer registers a Windows service.
 
@@ -159,7 +159,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 * Adds Timpi Collector to Windows **"Apps & Features"** for easy uninstallation.
 
-*Note:* The Collector runs entirely as a background **Windows service**. The window is optional — closing it does **not** stop crawling. From 2.1.1 the Collector installs new versions by itself; see [Updating the Collector](#step-10-updating).
+*Note:* The Collector runs entirely as a background **Windows service**. The window is optional — closing it does **not** stop crawling. From 2.1.3 the Collector installs new versions by itself; see [Updating the Collector](#step-10-updating).
 
 ---
 
@@ -182,7 +182,7 @@ The window has two pages, **Overview** and **Settings**. **Start** and **Stop** 
 
   ![Overview page with the status Not collecting](images/windows-not-collecting.png)
 
-* **Pages crawled** — your total. **Reset counter** starts the visible number from zero; the total is always kept.
+* **Pages fetched** — every page the Collector has downloaded, your total. **Reset counter** starts the visible number from zero; the total is always kept.
 * **Speed** — pages per minute.
 * **Workers** — how many are running. It is reported every 5 minutes, so it is empty right after a start.
 * **Uptime** — how long the Collector has been running.
@@ -251,8 +251,8 @@ Press **Ctrl + C** to stop watching.
 A healthy start looks like this (your GUID, server and numbers will differ):
 
 ```
-2026-12-19 23:54:14.324 +01:00 [INF] Collector 2.1.1 was started on Microsoft Windows 10.0.19045 (data folder C:\ProgramData\Timpi\Collector, logs in C:\Program Files\Timpi\Collector\logs)
-2026-12-19 23:54:15.311 +01:00 [INF] Currently on version 2.1.1, logging level Information
+2026-12-19 23:54:14.324 +01:00 [INF] Collector 2.1.3 was started on Microsoft Windows 10.0.19045 (data folder C:\ProgramData\Timpi\Collector, logs in C:\Program Files\Timpi\Collector\logs)
+2026-12-19 23:54:15.311 +01:00 [INF] Currently on version 2.1.3, logging level Information
 2026-12-19 23:54:15.840 +01:00 [INF] Connected to coordinator http://tap14.timpi.network:4014 as 1a2b3c4d…
 2026-12-19 23:54:15.842 +01:00 [INF] Workers set by the coordinator: 2
 2026-12-19 23:54:15.843 +01:00 [INF] Threads per worker set by the coordinator: 2
@@ -267,7 +267,7 @@ After that the log is quiet on purpose. You get **one summary every 5 minutes**:
 | Part | Meaning |
 | --- | --- |
 | `domains` | Websites finished in those 5 minutes. `0 domains` is normal while pages are still crawled: large sites take longer. `skipped, no DNS` are names that do not resolve right now, also normal |
-| `pages crawled` | Pages fetched |
+| `pages crawled` | Pages kept. Empty pages and duplicates are left out, so this is lower than **Pages fetched** in the window |
 | `pages delivered` | Pages sent to the Timpi network. They are sent in batches, so the number differs from pages crawled |
 | `workers 2/2` | Workers running / workers wanted |
 | `upload queue` | Pages waiting to be sent. `empty` is best; a short queue now and then is normal |
@@ -349,7 +349,7 @@ Your GUID is shown on **[My Timpi nodes](https://timpi.se/my-nodes.html)**. You 
 <a id="step-10-updating"></a>
 ### 10. Updating the Collector
 
-**From 2.1.1 the Collector updates itself.** It checks for a new version every 6 hours and downloads it in the background.
+**From 2.1.3 the Collector updates itself.** It checks for a new version every 6 hours and downloads it in the background.
 
 An update is only installed if it is **signed with Timpi's key** and the installer matches the SHA256 in that signed file. Anything else is ignored, and `update<date>.log` says `REJECTED`.
 
@@ -367,13 +367,13 @@ Your **GUID, limits and page counter are kept**. If an automatic install fails t
 
 `update<date>.log` shows every check. `update-setup-<version>.log` shows each install. Both are in the [log folder](#step-5-logs).
 
-**Coming from 2.0.x or a 2.1.0 test build, or prefer to do it by hand?**
+**Coming from 2.0.x or a 2.1.0 or 2.1.1 test build, or prefer to do it by hand?**
 
 1. Download the newest version as in [step 1](#step-1-download) and verify its SHA256.
 2. Run it. You do not need to uninstall or stop anything first: the installer stops the old version, replaces it and starts the new one.
 3. Your **GUID, limits and page counter are kept**. The GUID is pre-filled, so just click through.
 
-Older versions cannot update themselves to 2.1.1, so this is needed once. After that, updates are automatic.
+Older versions cannot update themselves to 2.1.3, so this is needed once. After that, updates are automatic.
 
 If you cancel the installer halfway, the version you had is started again.
 
@@ -396,16 +396,18 @@ The Collector's job is to send crawled pages, and which domains are finished, to
 The executables are single-file, self-contained .NET binaries and are currently **unsigned**, which some antivirus engines flag as a false positive. Avast and AVG are the most common: they can block the setup itself, or quarantine `TimpiCollector.exe` after it is installed. Defender sometimes flags it with its `idp.helu.*` heuristic. Code-signing is planned to remove this friction.
 
 <!-- Draft note: the test start, the message below and the "not tried again" line are 2.1.3 behaviour.
-     Publish this part together with 2.1.3, not with 2.1.1. -->
+     Publish this part together with 2.1.3, not with 2.1.1.
+     TODO before release: new windows-not-collecting.png and windows-settings.png from 2.1.3 (tile "Pages fetched", v2.1.3). -->
 The setup tries the new version **before** it stops the one you have. If the antivirus blocks it, the setup stops with a message like this, and your Collector keeps running unchanged:
 
 ![The setup stops because an antivirus blocked the new version](images/windows-blocked-preparing.png)
 
 To fix it:
 
-1. Open your antivirus and look in its quarantine or blocked list (in Avast and AVG: **Menu → Quarantine**).
-2. If you trust this download, restore and allow the file, or add an exception for the install folder `C:\Program Files\Timpi\Collector`.
-3. Run the Timpi Collector setup again.
+1. Check that the download is genuine: compare its SHA256 with the release notes, as in [step 1](#step-1-download).
+2. Open your antivirus and find the blocked file under **Quarantine** (or the list of blocked threats).
+3. Restore it and allow **that one file**. Only if that does not help, add an exception for the install folder `C:\Program Files\Timpi\Collector`. Keep in mind that a folder exception also hides anything else placed in that folder.
+4. Run the Timpi Collector setup again.
 
 If an automatic update was blocked, the Collector window says so, and the same version is not tried again by itself. Allow it in the antivirus, then click **Install & restart**. If the window says `Not collecting` after an update, run the Timpi Collector setup again.
 
@@ -473,7 +475,7 @@ Your settings and page counter stay in `C:\ProgramData\Timpi\Collector`, so a la
 | Feature | Description |
 | --- | --- |
 | **Native Windows service** | Runs headless in the background via the Windows Service Control Manager; auto-starts at boot and self-restarts on crash |
-| **Collector window** | Status, pages crawled, speed, limits and live log — closing it does not stop the node |
+| **Collector window** | Status, pages fetched, speed, limits and live log — closing it does not stop the node |
 | **GUID prompt** | Enter or paste your GUID during installation; changeable later from the window or `guid.txt` |
 | **Self-contained** | .NET 10 runtime bundled — no separate .NET install required |
 | **Automatic updates** | New versions install by themselves, only when signed with Timpi's key; never while the window is open on screen. Can be turned off under **Settings** |

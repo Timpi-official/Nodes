@@ -116,7 +116,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 
    ![The System ID page with an example GUID](images/windows-setup-guid.png)
 
-   *Your GUID connects this Collector to your Timpi account. You can find it on [My Timpi nodes](#step-8-my-nodes).*
+   *Your GUID connects this Collector to your Timpi account. You can find it on [My Nodes](#step-8-my-nodes).*
    *When you update, your GUID is filled in automatically. If you leave it blank, the Collector is installed but won't start until you enter a GUID under **Settings** in the Collector window.*
 
 5. Optionally tick **Create a desktop shortcut**.
@@ -327,7 +327,7 @@ Don't delete this file or leave it invalid: it also holds your limits.
 <a id="step-8-my-nodes"></a>
 ### 8. See Your Nodes and Find Your GUID
 
-**[My Timpi nodes](https://timpi.se/my-nodes.html)** — connect the wallet that holds your Node Access NFT to see your nodes, their GUIDs and whether they are online. It only reads; nothing is signed and no funds move.
+**[My Nodes](https://timpi.se/my-nodes.html)** — sign in with the wallet that holds your Collector NFT. Keplr asks you to sign a short sign-in message; it is not a transaction, costs nothing and moves no funds. Click your node to copy its GUID, or create one if the NFT has none yet. **Check now** tests it right away.
 
 You change the limits for workers and threads in the Collector window, under **Settings**.
 
@@ -340,7 +340,7 @@ If you haven't set up your node yet, register to get your GUID here:
 
 **Guide:** [Register Your Timpi Node (GUID Setup)](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)
 
-Your GUID is shown on **[My Timpi nodes](https://timpi.se/my-nodes.html)**. You normally enter it once during installation and it's saved automatically to `guid.txt`.
+Your GUID is shown on **[My Nodes](https://timpi.se/my-nodes.html)**. You normally enter it once during installation and it's saved automatically to `guid.txt`.
 
 **To change the GUID later:** open the Collector window, go to **Settings**, paste the new GUID and click **Save**. Then click **Stop** and **Start** to use it.
 
@@ -418,7 +418,7 @@ The window requires administrator rights. Approve the UAC prompt when it appears
 Open the newest `collector.err<date>.log` in `C:\Program Files\Timpi\Collector\logs`. A line like `[host] FATAL: installation is corrupt — TimpiCollector.exe is missing` means the install is incomplete — re-run the installer to repair it. Also make sure a GUID is entered under **Settings**; without one the Collector cannot start. If the log says `the GUID is not in a valid format`, see below.
 
 **The status says `Not collecting`, and the log says `The coordinator does not know this node` or `check the GUID`.**
-The GUID is mistyped, or the node is not registered yet. The Collector keeps trying on its own, so a line that goes away again needs no action. If it stays: compare the GUID under **Settings** with the one on [My Timpi nodes](#step-8-my-nodes), correct it, click **Save**, then **Stop** and **Start**.
+The GUID is mistyped, or the node is not registered yet. The Collector keeps trying on its own, so a line that goes away again needs no action. If it stays: compare the GUID under **Settings** with the one on [My Nodes](#step-8-my-nodes), correct it, click **Save**, then **Stop** and **Start**.
 
 ![A line in the live log when the GUID is not registered](images/windows-log-error.png)
 
@@ -435,7 +435,7 @@ The Collector crashed and was restarted automatically. A single line is nothing 
 Open the newest `update<date>.log` in the [log folder](#step-5-logs). `REJECTED` means the update was not signed with Timpi's key, so it was ignored on purpose. Otherwise close the Collector window, or click **Install & restart** if the window offers it.
 
 **Node runs but shows no rewards / doesn't appear online.**
-Confirm that the GUID under **Settings** matches the one on [My Timpi nodes](#step-8-my-nodes), and that a firewall isn't blocking outbound traffic to the Timpi network. The log should show `Connected to coordinator`.
+Confirm that the GUID under **Settings** matches the one on [My Nodes](#step-8-my-nodes), and that a firewall isn't blocking outbound traffic to the Timpi network. The log should show `Connected to coordinator`.
 
 ---
 
@@ -483,5 +483,5 @@ Your settings and page counter stay in `C:\ProgramData\Timpi\Collector`, so a la
 | **Install path** | `C:\Program Files\Timpi\Collector` |
 | **Settings and counter** | `C:\ProgramData\Timpi\Collector` — kept across updates |
 | **Logs** | All in `C:\Program Files\Timpi\Collector\logs` |
-| **My Timpi nodes** | See your nodes, their GUIDs and whether they are online |
+| **My Nodes** | See your nodes, their GUIDs and whether they are online |
 | **GUID Registration** | Register and view your GUID at [RegisterNodes.md](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md) |

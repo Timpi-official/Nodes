@@ -22,7 +22,7 @@ The node makes only **outbound** connections. You do not need to open any inboun
 | **Driver** | **Install it before you start.** RTX 20/30/40 (Turing/Ampere/Ada): **560.94 or newer**. RTX 50 / Blackwell: **570.00 or newer** (reporting CUDA 12.8). Studio Driver preferred over Game Ready. |
 | **Disk** | **100 GB free.** The runtime alone is ~8 GB; models are downloaded on demand and grow well beyond that. |
 | **Time** | **10–20 minutes** on a typical connection, up to 45 on a slow one. Almost all of it is a multi-GB PyTorch/CUDA download. |
-| **Your node GUID** | Required — you paste it in when you install, and the node refuses to start without it. Register your Timpi Node Access NFT at [timpi.com/node/v2/management](https://timpi.com/node/v2/management) ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)), then find its GUID at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) (connect the wallet that holds the NFT). |
+| **Your node GUID** | Required — you paste it in when you install, and the node refuses to start without it. Connect the wallet that holds your Timpi Node Access NFT at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) to see its GUID, or to create one ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)). |
 
 > **Where to get the driver.** Download it from [NVIDIA's driver downloads](https://www.nvidia.com/en-us/drivers/)
 > (select your GPU and Windows 64-bit), or use the [NVIDIA App](https://www.nvidia.com/en-us/software/nvidia-app/).

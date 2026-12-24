@@ -120,13 +120,9 @@ Everything runs automatically in the background via **systemd services + timer**
 
 ## 1️⃣ Get Your GUID & Manage Workers
 
-👉 Visit **[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)**
+👉 Visit **[https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)** and connect the wallet that holds your NFT. Here you can create and copy your **Collector GUID**.
 
-Here you can:
-
-* Register and copy your **Collector GUID**
-* Adjust **Workers** and **Threads**
-* See if your Collector is **online**
+To see if your Collector is **online**, click it there and use **Check now**.
 
 💡 Recommended start: **1 Worker & 5 Threads** for stable performance.
 
@@ -136,13 +132,13 @@ Here you can:
 
 ## 2️⃣ About Collector v2
 
-Collector v2 for Linux is **headless**, **auto-updating**, and fully **dashboard-managed**.
+Collector v2 for Linux is **headless**, **auto-updating**, and managed by the network.
 
 ✅ Highlights:
 
 * 🚫 No UI or tray icon
 * 🔄 Automatic updates via `CollectorAutoUpdater` + systemd timer
-* ⚙️ Managed from the Timpi Dashboard
+* ⚙️ Workers set by the network
 * 🧠 Built for stable 24/7 operation
 
 ---
@@ -233,7 +229,7 @@ sudo nano /etc/systemd/system/collector.service
 
 ![Important](https://img.shields.io/badge/IMPORTANT-Replace%20YOUR--GUID--HERE-red?style=for-the-badge)
 
-> ⚠️ **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from your Timpi dashboard https://timpi.com/node/v2/management before running the command below.**
+> ⚠️ **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from https://timpi.se/my-nodes.html before running the command below.**
 
 
 ```ini
@@ -465,7 +461,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart collector-updater.timer
 ```
 
-**Collector offline in dashboard** → Verify GUID and logs:
+**Collector offline on My Nodes** → Verify GUID and logs:
 
 ```bash
 sudo journalctl -u collector -n 50
@@ -492,7 +488,7 @@ Your **Timpi Collector v2 (Linux)** is now:
 * Always running via systemd
 * Auto-updating every 6 hours
 * Restarting after updates
-* Managed through **[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)**
+* GUID shown on **[https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)**
 
 For urgent patches, simply run:
 

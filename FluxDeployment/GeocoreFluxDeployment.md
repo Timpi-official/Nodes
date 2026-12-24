@@ -39,8 +39,8 @@ Running GeoCore on FluxCloud allows you to deploy globally without maintaining y
 
 ## Requirements
 
-✅ A **registered GeoCore GUID** – manage it here:
-[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+✅ A **registered GeoCore GUID** – find or create it here:
+[https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)
 
 ✅ A **FluxCloud account** – [https://cloud.runonflux.com](https://cloud.runonflux.com)
 
@@ -118,7 +118,7 @@ Now you connect this deployment to your GeoCore GUID.
 ### Required fields:
 
 * **Location** – auto-selected by Flux
-* **GeoCore GUID** – paste from your Timpi Node Dashboard
+* **GeoCore GUID** – paste from [My Nodes](https://timpi.se/my-nodes.html)
 
 Click **Next →**
 
@@ -226,8 +226,8 @@ You will see:
 > 💡 **Important:** IP addresses may change on redeploy.
 > Always use the **App** button to open the currently active instance.
 
-For high-level GeoCore management, you still use your Timpi Node Dashboard:
-[https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+To see your nodes and their GUIDs, use My Nodes:
+[https://timpi.se/my-nodes.html](https://timpi.se/my-nodes.html)
 
 ---
 
@@ -235,7 +235,7 @@ For high-level GeoCore management, you still use your Timpi Node Dashboard:
 
 ### ❌ GUID Rejected
 
-* Make sure the pasted GUID is **exactly** your GeoCore GUID from the Timpi Dashboard.
+* Make sure the pasted GUID is **exactly** your GeoCore GUID from [My Nodes](https://timpi.se/my-nodes.html).
 * Check for extra spaces or hidden characters.
 
 ---

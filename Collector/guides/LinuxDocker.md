@@ -63,9 +63,10 @@ Everything runs **inside** the container — no external scripts or manual work 
 
 ## 2. Get Your GUID
 
-Open **[My Timpi nodes](https://timpi.se/my-nodes.html)** and connect the wallet that holds your Collector NFT.
+Open **[My Nodes](https://timpi.se/my-nodes.html)** and sign in with the wallet that holds your Collector NFT.
 
-The page lists your nodes, their GUIDs and whether they are online. Copy your **Collector GUID**; if the NFT has none yet, create it there.
+Click your Collector and use **Copy GUID**, or **Create GUID** if it has none yet. **Check now** tests whether your node is online.
+Step by step with pictures: [Timpi Node Registration Guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md).
 
 You don't need to set Workers & Threads: the coordinator sizes your node. To keep the load on your machine
 below a level you choose, set your own ceiling on the machine ([§14](#cli)).
@@ -133,7 +134,7 @@ sudo systemctl status docker
 
 ![Important](https://img.shields.io/badge/IMPORTANT-Replace%20YOUR--GUID--HERE-red?style=for-the-badge)
 
-> **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from [My Timpi nodes](https://timpi.se/my-nodes.html) before running the command below.**
+> **Replace** <span style="color:red; font-weight:bold">YOUR-GUID-HERE</span> **with your actual GUID from [My Nodes](https://timpi.se/my-nodes.html) before running the command below.**
 
 **Already running a Collector?** Read [Coming from an older version](#migrate) first, so you keep your page counter and limits.
 
@@ -620,8 +621,8 @@ the address of a busy GeoCore. These figures contain no domains and no text from
 | Issue                       | Cause                                         | Fix                                                |
 | :-------------------------- | :-------------------------------------------- | :------------------------------------------------- |
 | `ERROR: no node GUID` and the container keeps restarting | Missing GUID | Recreate it with `-e GUID=YOUR-GUID` ([§6](#run)) |
-| `Cannot start: the GUID is not in a valid format`, repeated every few seconds | Typing error in the GUID | Copy the GUID again from [My Timpi nodes](https://timpi.se/my-nodes.html) and recreate the container ([§6](#run)) |
-| `The coordinator does not know this node` | The GUID is not registered, or belongs to something else | Compare it with [My Timpi nodes](https://timpi.se/my-nodes.html) |
+| `Cannot start: the GUID is not in a valid format`, repeated every few seconds | Typing error in the GUID | Copy the GUID again from [My Nodes](https://timpi.se/my-nodes.html) and recreate the container ([§6](#run)) |
+| `The coordinator does not know this node` | The GUID is not registered, or belongs to something else | Compare it with [My Nodes](https://timpi.se/my-nodes.html) |
 | Collector offline           | Dashboard delay                               | Check `docker logs`                                |
 | `0 domains` in a summary    | Workers are on large sites                    | Normal while pages crawled is above 0              |
 | `GeoCore busy` / `uploads interrupted` in the summary | A GeoCore is full or the connection dropped | Normal, nothing is lost; the pages are sent again |
@@ -662,7 +663,7 @@ Your **Timpi Collector v2 (Docker Edition)** now runs:
 * Always active with `--restart unless-stopped`
 * Kept up to date by Watchtower ([§8](#autoupdate)), if you added it
 * A 5-minute summary in `docker logs` that shows it is crawling ([§13](#monitoring))
-* Visible on [My Timpi nodes](https://timpi.se/my-nodes.html) and with `/collector <your-guid>` in Discord
+* Visible on [My Nodes](https://timpi.se/my-nodes.html) and with `/collector <your-guid>` in Discord
 * Scalable for multiple NFTs — run one container per GUID
 
 ---

@@ -13,7 +13,7 @@ read -p "Guardian Port: " GUARDIAN_PORT
 GUARDIAN_PORT=${GUARDIAN_PORT:-4005}
 
 # 3) Prompt for GUID
-echo -e "\n➡️ Enter your GUID (Find it in your Timpi dashboard)"
+echo -e "\n➡️ Enter your GUID (find it at https://timpi.se/my-nodes.html)"
 read -p "GUID: " GUID
 
 # 4) Prompt for location details

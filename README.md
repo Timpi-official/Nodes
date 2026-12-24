@@ -75,10 +75,10 @@ Each link goes straight to that node's install guide.
 
 A web dashboard for the Timpi network and the Neutaro chain. Nothing to install — just open it.
 
-**For node operators:** 👉 **[Node Monitor](https://timpi.se/node-monitor.html)** is the web version of the
-Discord [Node Checkers](https://github.com/Timpi-official/Nodes/blob/main/NodeCheckers/NodeCheckers.md).
-Paste your GUID and it shows the same checks — reachability, ports, DNS, hardware, version and whether you're
-earning — laid out on one page instead of in a chat reply.
+**For node operators:** 👉 **[My Nodes](https://timpi.se/my-nodes.html)** lists every node in your wallet.
+Sign in with Keplr to find or create a GUID, see uptime and version, and use **Check now** to test a node.
+To check a node by GUID without signing in, use the Discord
+[Node Checkers](https://github.com/Timpi-official/Nodes/blob/main/NodeCheckers/NodeCheckers.md).
 
 The rest of the explorer:
 

@@ -43,7 +43,7 @@ Other cards: **[NVIDIA](NVIDIA.md)** (Windows, Linux, Docker).
 | **ROCm** | **Install it before you start** — **6.1 or newer**, working for the user who will run the node; the pinned PyTorch wheels are the **ROCm 7.2** build, so a current ROCm 7.x is the combination this was measured on. The node checks ROCm and names what is wrong, but it does not install or repair it. Follow AMD's own guide: [ROCm installation on Linux](https://rocm.docs.amd.com/projects/install-on-linux/). |
 | **Disk** | **100 GB free.** The runtime alone is ~8 GB; models are downloaded on demand and grow well beyond that. |
 | **Time** | **10–20 minutes** on a typical connection, up to 45 on a slow one. Almost all of it is a multi-GB PyTorch/ROCm download. |
-| **Your node GUID** | Required — the installer asks for it, and the node refuses to start without it. Register your Timpi Node Access NFT at [timpi.com/node/v2/management](https://timpi.com/node/v2/management) ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)), then find its GUID at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) (connect the wallet that holds the NFT). |
+| **Your node GUID** | Required — the installer asks for it, and the node refuses to start without it. Connect the wallet that holds your Timpi Node Access NFT at [timpi.se/my-nodes.html](https://timpi.se/my-nodes.html) to see its GUID, or to create one ([registration guide](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)). |
 
 > **Your node GUID is not a plain UUID.** It may contain letters, numbers, dots, colons, underscores
 > and hyphens in any arrangement, for example `1a5737d8-example-node-a05f-ee3aba76548b`. Use exactly

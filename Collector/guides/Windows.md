@@ -25,7 +25,7 @@ This build is a **native Windows program**. It installs a background **Windows s
   * [5. Viewing Collector Logs](#-5-viewing-collector-logs)
   * [6. Expected Logs — what a healthy node looks like](#-6-expected-logs--what-a-healthy-node-looks-like)
   * [7. Start, Restart, or Stop the Collector Service](#-7-start-restart-or-stop-the-collector-service)
-  * [8. Access the Management Dashboard](#-8-access-the-management-dashboard)
+  * [8. See Your Nodes and Find Your GUID](#step-8-my-nodes)
   * [9. Register or Retrieve Your GUID](#-9-register-or-retrieve-your-guid)
   * [10. Updating the Collector](#-10-updating-the-collector)
 * [Troubleshooting](#-troubleshooting)
@@ -106,7 +106,7 @@ This build is a **native Windows program**. It installs a background **Windows s
 
 4. On the **System ID** page, **paste or type your GUID**.
 
-   *Your GUID connects this Collector to your Timpi account. You can get it from the [Node Management Dashboard](#-8-access-the-management-dashboard).*
+   *Your GUID connects this Collector to your Timpi account. You can find it on [My Nodes](#step-8-my-nodes).*
    *On a reinstall/upgrade, your existing GUID is pre-filled automatically. If you leave it blank, the service will install but won't start until you provide a GUID (via the Collector window, or by putting it in `guid.txt` — see below).*
 
    
@@ -297,24 +297,24 @@ single setting, the log level:
 
 Valid values, quietest to noisiest: `Error`, `Warning`, `Information` (default), `Debug`, `Verbose`.
 Set it to `Verbose` while troubleshooting, restart the service, and put it back to `Information`
-afterwards — `Verbose` fills the log quickly. You can also change it from the Management Dashboard.
+afterwards — `Verbose` fills the log quickly.
 
 ⚠️ Don't delete this file or leave it invalid. If the Collector cannot read it, it falls back to
 `Error`, which hides the normal `[metrics]` crawl lines and makes a healthy node look silent.
 
 ---
 
-### 🔹 8. Access the Management Dashboard
+<a id="step-8-my-nodes"></a>
 
-You can manage your node from your browser:
+### 🔹 8. See Your Nodes and Find Your GUID
 
-👉 [https://timpi.com/node/v2/management](https://timpi.com/node/v2/management)
+👉 **[My Nodes](https://timpi.se/my-nodes.html)**
 
-From here you can:
+Sign in with the wallet that holds your Collector NFT. Keplr asks you to sign a short sign-in message; it is not a transaction and costs nothing. From here you can:
 
-* Monitor performance and uptime
-* Adjust worker / thread / connection settings
-* View logs and node statistics
+* Copy your GUID, or create one if the NFT has none yet
+* See uptime, version and region
+* Click a node and use **Check now** to test it right away
 
 ---
 
@@ -324,7 +324,7 @@ If you haven't set up your node yet, register to get your GUID here:
 
 📘 **Guide:** [Register Your Timpi Node (GUID Setup)](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md)
 
-Your GUID appears under your profile on the **Timpi Node Management Dashboard**. You normally enter it once during installation and it's saved automatically to `guid.txt`.
+Your GUID is shown on **[My Nodes](https://timpi.se/my-nodes.html)**. You normally enter it once during installation and it's saved automatically to `guid.txt`.
 
 **To change the GUID later:** open the Collector window, paste the new GUID, and click **Save** (then **Start**/**Restart**). Alternatively, edit `C:\Program Files\Timpi\Collector\guid.txt` and restart the **Timpi Collector** service.
 
@@ -354,7 +354,7 @@ The window requires administrator rights. Approve the UAC prompt when it appears
 Check `C:\Program Files\Timpi\Collector\logs\collector.err<date>.log`. A line like `[host] FATAL: installation is corrupt — TimpiCollector.exe is missing` means the install is incomplete — re-run the installer to repair it. Also make sure a valid GUID is present in `guid.txt`; without one the worker exits.
 
 **Node runs but shows no rewards / doesn't appear online.**
-Confirm the GUID in `guid.txt` matches the one on your Management Dashboard, and that outbound HTTPS to the Timpi network isn't blocked by a firewall. The log should show `Successfully send alive to Coordinator`.
+Confirm the GUID in `guid.txt` matches the one on [My Nodes](https://timpi.se/my-nodes.html), and that outbound HTTPS to the Timpi network isn't blocked by a firewall. The log should show `Successfully send alive to Coordinator`.
 
 **Lots of `[dns] ... skipping domain` lines.**
 This is normal — those are dead/parked domains being skipped quickly. It is not an error.
@@ -397,5 +397,5 @@ You can uninstall the Timpi Collector just like any other Windows app. Uninstall
 | 🚫 **No auto-updater** | Update by downloading and re-running the latest installer (GUID preserved) |
 | 📂 **Install path** | `C:\Program Files\Timpi\Collector` |
 | 📝 **Logs** | `TimpiCollectorLogs<date>.log` in the install folder; crash backstop in `logs\collector.err<date>.log` |
-| 💻 **Web Dashboard** | Manage workers, threads, and performance online |
+| 💻 **My Nodes** | See uptime, version and GUID online |
 | 🌐 **GUID Registration** | Register and view your GUID at [RegisterNodes.md](https://github.com/Timpi-official/Nodes/blob/main/Registration/RegisterNodes.md) |

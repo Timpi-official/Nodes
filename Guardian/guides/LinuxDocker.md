@@ -234,7 +234,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Timpi-official/Nodes/main/Gu
 SOLR Port:
 ➡️ Enter the port for Guardian (Default: 4005)
 Guardian Port:
-➡️ Enter your GUID (Find it in your Timpi dashboard)
+➡️ Enter your GUID (find it at https://timpi.se/my-nodes.html)
 GUID:
 📍 Now, let's enter your location details step by step!
 🌍 Country (Example: Sweden, Germany, US): Sweden

@@ -15,7 +15,7 @@ which keeps them secure — and they need **no inbound port**, so there's nothin
 ## What you need
 
 * A machine with Docker (Ubuntu is what the guide covers)
-* Your **GUID** from [My Timpi nodes](https://timpi.se/my-nodes.html)
+* Your **GUID** from [My Nodes](https://timpi.se/my-nodes.html): sign in with the wallet that holds your Collector NFT
 
 That's it. No GPU, no static IP, no open ports.
 
@@ -32,7 +32,7 @@ counter survive every later update. See
 ## Checking it works
 
 * **In Discord:** `/collector <your-guid>` — see [Node Checkers](https://github.com/Timpi-official/Nodes/blob/main/NodeCheckers/NodeCheckers.md)
-* **On the web:** [My Timpi nodes](https://timpi.se/my-nodes.html)
+* **On the web:** [My Nodes](https://timpi.se/my-nodes.html) — sign in with Keplr, click your Collector, then **Check now**
 * **On the machine** — the check that actually matters, is it crawling:
   ```bash
   sudo docker logs timpi-collector --since 20m | grep "Last 5 min" | tail -3

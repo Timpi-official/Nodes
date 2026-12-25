@@ -393,11 +393,10 @@ The Collector's job is to send crawled pages, and which domains are finished, to
 
 <a id="troubleshooting-antivirus"></a>
 **Antivirus (Avast, AVG, Windows Defender) blocks the installer or `TimpiCollector.exe`.**
-The executables are single-file, self-contained .NET binaries and are currently **unsigned**, which some antivirus engines flag as a false positive. Avast and AVG are the most common: they can block the setup itself, or quarantine `TimpiCollector.exe` after it is installed. Defender sometimes flags it with its `idp.helu.*` heuristic. Code-signing is planned to remove this friction.
+The executables are single-file, self-contained .NET binaries and are currently **unsigned**, which some antivirus engines flag as a false positive. Avast and AVG are the most common: they can block the setup itself, or quarantine `TimpiCollector.exe` after it is installed. In Avast the detection name often starts with `IDP.HELU` or `IDP.Generic`. Windows Defender can flag it too. Code-signing is planned to remove this friction.
 
 <!-- Draft note: the test start, the message below and the "not tried again" line are 2.1.3 behaviour.
-     Publish this part together with 2.1.3, not with 2.1.1.
-     TODO before release: new windows-not-collecting.png and windows-settings.png from 2.1.3 (tile "Pages fetched", v2.1.3). -->
+     Publish this part together with 2.1.3, not with 2.1.1. -->
 The setup tries the new version **before** it stops the one you have. If the antivirus blocks it, the setup stops with a message like this, and your Collector keeps running unchanged:
 
 ![The setup stops because an antivirus blocked the new version](images/windows-blocked-preparing.png)
@@ -405,7 +404,7 @@ The setup tries the new version **before** it stops the one you have. If the ant
 To fix it:
 
 1. Check that the download is genuine: compare its SHA256 with the release notes, as in [step 1](#step-1-download).
-2. Open your antivirus and find the blocked file under **Quarantine** (or the list of blocked threats).
+2. Open your antivirus and find the blocked file under **Quarantine** (in Avast: **Protection → Quarantine**), or in the list of blocked threats.
 3. Restore it and allow **that one file**. Only if that does not help, add an exception for the install folder `C:\Program Files\Timpi\Collector`. Keep in mind that a folder exception also hides anything else placed in that folder.
 4. Run the Timpi Collector setup again.
 
